@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--__ONLINE_BEGIN__--><meta name="robots" content="noindex, nofollow"><!--__ONLINE_EINDE__-->
 <title>VERBA — Latijnse woordenschat</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230e0d14%22/%3E%3Cpath%20d%3D%22M32%207%20L58%2022%20H6%20Z%22%20fill%3D%22%23ffd76a%22/%3E%3Crect%20x%3D%228%22%20y%3D%2223%22%20width%3D%2248%22%20height%3D%224%22%20fill%3D%22%23efe3c2%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2229%22%20width%3D%226%22%20height%3D%2221%22%20fill%3D%22%23efe3c2%22/%3E%3Crect%20x%3D%2223.5%22%20y%3D%2229%22%20width%3D%226%22%20height%3D%2221%22%20fill%3D%22%23efe3c2%22/%3E%3Crect%20x%3D%2234.5%22%20y%3D%2229%22%20width%3D%226%22%20height%3D%2221%22%20fill%3D%22%23efe3c2%22/%3E%3Crect%20x%3D%2245%22%20y%3D%2229%22%20width%3D%226%22%20height%3D%2221%22%20fill%3D%22%23efe3c2%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2250%22%20width%3D%2244%22%20height%3D%224%22%20fill%3D%22%23efe3c2%22/%3E%3Crect%20x%3D%226%22%20y%3D%2255%22%20width%3D%2252%22%20height%3D%224%22%20fill%3D%22%23ffd76a%22/%3E%3C/svg%3E">
 <style>
@@ -576,6 +577,27 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
 .colofon a:hover{color:var(--goud);border-bottom-color:var(--goud2)}
 .colofon .sep{opacity:.5;margin:0 8px}
 @media (max-width:720px){.colofon .sep{display:block;height:0;overflow:hidden;margin:0}}
+/*__ONLINE_BEGIN__*/
+/* Online modus (hoofdstuk 13). Alles hiertussen knipt bouw.py uit de offline build. */
+.aanmeld{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:var(--bg)}
+/* Moet ná de regel hierboven staan: `hidden` is maar een browserstijl en verliest het
+   anders van `display:flex`. Zonder dit blijft het aanmeldscherm over de app hangen,
+   met knoppen die niets doen omdat de aanmeldcode helemaal niet meer draait. */
+.aanmeld[hidden]{display:none !important}
+.aanmeld .kaart{max-width:420px;width:100%;display:flex;flex-direction:column;gap:14px}
+.aanmeld input{font:inherit;padding:10px 12px;border:1px solid var(--lijn);border-radius:8px;
+  background:var(--kaart);color:var(--tekst);width:100%}
+.aanmeld .fout{color:var(--fout);margin:0;min-height:0}
+.aanmeld .fout:not(:empty){padding:10px 12px;border:1px solid var(--fout);border-radius:8px;
+  background:color-mix(in srgb, var(--fout) 12%, transparent)}
+.aanmeld .wissel{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;
+  text-decoration:underline;padding:0;align-self:flex-start}
+.syncpil{font-size:12px;color:var(--zacht);display:inline-flex;align-items:center;gap:6px}
+.syncpil i{width:8px;height:8px;border-radius:50%;background:var(--goed);display:inline-block}
+.syncpil.wacht i{background:var(--zacht)}
+.syncpil.stuk i{background:var(--fout)}
+/*__ONLINE_EINDE__*/
 </style>
 </head>
 <body>
@@ -758,15 +780,48 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
       <span>Leertempo
         <span class="sub" style="display:block;margin:0" id="tempoUitleg">Hoeveel nieuwe woorden er tegelijk in behandeling zijn</span></span>
       <select id="inTempo"><option value="auto">Automatisch</option><option value="rustig">Rustig</option><option value="normaal">Normaal</option><option value="snel">Snel</option></select></label>
+<!--__ONLINE_BEGIN__-->
+    <div id="accBlok" hidden>
+      <hr style="border:0;border-top:1px solid var(--lijn);margin:0 0 16px">
+      <div class="rij" style="justify-content:space-between">
+        <span>Account<span class="sub" style="display:block;margin:0" id="accWie"></span></span>
+        <span class="syncpil" id="syncPil"><i></i><span>—</span></span>
+      </div>
+      <div class="rij" style="justify-content:flex-start;margin-top:12px">
+        <button class="knop" id="btnSyncNu">Nu synchroniseren</button>
+        <button class="knop" id="btnAfmeld">Afmelden op dit toestel</button>
+      </div>
+      <p class="sub" style="margin:12px 0 0">Je voortgang staat centraal: je kan op eender welk
+        toestel verder waar je gestopt bent. Zonder internet werkt alles gewoon door — wat je dan
+        leert, gaat weg zodra je weer verbinding hebt.</p>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer">Wat bewaart VERBA?</summary>
+        <div class="sub" style="margin-top:8px">
+          <p style="margin:0 0 8px"><b>Wat we bijhouden:</b> de naam die je zelf koos, je PIN (versleuteld,
+            niemand kan hem teruglezen), je leervoortgang, en een logboek van wat je in de app doet —
+            aangemeld, ronde afgerond, badge verdiend. Per ronde, nooit per vraag: welke woorden je fout
+            had, wordt niet bijgehouden.</p>
+          <p style="margin:0 0 8px"><b>Wat we níét bijhouden:</b> geen e-mailadres, geen echte naam, geen
+            adres, geen reclame, geen trackers, en je IP-adres alleen versleuteld. Er gaat niets naar
+            derden.</p>
+          <p style="margin:0 0 8px"><b>Wie het ziet:</b> alleen wie deze app voor je klas beheert. Je
+            klasgenoten zien je voortgang niet.</p>
+          <p style="margin:0"><b>Hoelang:</b> het logboek 12 maanden. Wil je dat je account en alles wat
+            erbij hoort verdwijnt, vraag het dan aan de beheerder — dat wordt echt gewist.</p>
+        </div>
+      </details>
+    </div>
+<!--__ONLINE_EINDE__-->
     <div id="dlBlok" hidden>
       <hr style="border:0;border-top:1px solid var(--lijn);margin:0 0 16px">
-      <p class="sub" style="margin:0 0 12px">Deze app is één enkel bestand. Bewaar het op je computer
-        of op een USB-stick: dubbelklikken volstaat, ook zonder internet.</p>
-      <a class="knop" id="btnDownload" href="index.html" download="verba.html"
+      <p class="sub" style="margin:0 0 12px">Je kan deze app ook als één enkel bestand bewaren, op je
+        computer of op een USB-stick: dubbelklikken volstaat, ook zonder internet en zonder aanmelden.
+        Die versie houdt haar voortgang apart bij — ze weet niets van je account.</p>
+      <a class="knop" id="btnDownload" href="verba-offline.html" download="verba.html"
          style="align-self:flex-start">App downloaden</a>
     </div>
     <hr style="border:0;border-top:1px solid var(--lijn);margin:0">
-    <p class="sub" style="margin:0">Je voortgang zit in deze browser op deze pc. Werk je op een andere
+    <p class="sub" style="margin:0" id="lokaalUitleg">Je voortgang zit in deze browser op deze pc. Werk je op een andere
       computer? Sla dan eerst een backup op en zet die daar terug.</p>
     <div class="rij" style="justify-content:flex-start">
       <button class="knop" id="btnExport">Backup opslaan</button>
@@ -779,6 +834,34 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
 </section>
 
 </main>
+
+<!--__ONLINE_BEGIN__-->
+<div class="aanmeld" id="aanmeldScherm" hidden>
+  <div class="kaart">
+    <h1 style="margin:0">VERBA</h1>
+    <p style="margin:0;font-weight:600" id="aanmeldKop">Nieuw account aanmaken</p>
+    <p class="sub" id="aanmeldUitleg" style="margin:0">Je hebt een klascode nodig om verder te kunnen.
+      Die krijg je van wie deze app voor je klas beheert.</p>
+    <label>Klascode<input id="inJoincode" autocomplete="off" autocapitalize="characters"
+      spellcheck="false" placeholder="ABCD2345"></label>
+    <label>Je naam<input id="inNaam" autocomplete="off" maxlength="20" placeholder="hoe je genoemd wilt worden"></label>
+    <label>PIN (4 cijfers)<input id="inPin" inputmode="numeric" autocomplete="off" maxlength="4"
+      placeholder="••••"></label>
+    <p class="fout" id="aanmeldFout" role="alert"></p>
+    <button class="knop prim" id="btnAanmeld">Aanmelden</button>
+    <button class="wissel" id="btnWissel">Ik heb hier al een account</button>
+    <p class="sub" style="margin:0">Geen e-mailadres, geen echte naam nodig. Wat er bewaard wordt,
+      staat in <b>Instellingen → Wat bewaart VERBA?</b></p>
+    <hr style="border:0;border-top:1px solid var(--lijn);margin:4px 0 0">
+    <div class="rij" style="justify-content:space-between;align-items:baseline">
+      <button class="wissel" id="btnZelftest">Werkt het niet? Klik hier</button>
+      <span class="sub" id="bouwStempel" style="margin:0">bouw /*__STEMPEL__*/</span>
+    </div>
+    <pre id="zelftestUit" hidden style="white-space:pre-wrap;font-size:12px;margin:0;
+      padding:10px;border:1px solid var(--lijn);border-radius:8px;overflow-x:auto"></pre>
+  </div>
+</div>
+<!--__ONLINE_EINDE__-->
 
 <footer class="colofon"><div class="wrap">
   © 2026 Robbe en David Steeman<span class="sep">·</span><a
@@ -794,8 +877,243 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
 
 <script>
 "use strict";
+/*__ONLINE_BEGIN__*/
+/* ======================= ONLINE: AANMELDEN EN WOORDEN =======================
+ * Draait vóór de app. De 1051 woorden zitten in de online build NIET in de pagina:
+ * wie de URL kent maar geen klascode heeft, krijgt een leeg omhulsel (§13.8, §11.36).
+ * Na het aanmelden haalt dit blok de woorden op met het token, zet ze in localStorage
+ * en herlaadt de pagina — zo blijft de app zelf synchroon opstarten, precies zoals
+ * offline, en werkt hij daarna ook zonder verbinding.
+ */
+const API       = "/verba/api/v1/index.php?r=";
+const ACC_KEY   = "verba.account.v1";
+const WACHT_KEY = "verba.wachtrij.v1";
+const WOORD_KEY = "verba.woorden.v1";
+let ACC = {token:null, naam:null, klas:null, rev:0, syncedTot:null};
+let wachtrij = [];
+
+function laadAccount(){
+  try{ const r = localStorage.getItem(ACC_KEY); if(r) Object.assign(ACC, JSON.parse(r) || {}); }catch(e){}
+  try{ const a = JSON.parse(localStorage.getItem(WACHT_KEY)); if(Array.isArray(a)) wachtrij = a; }catch(e){}
+}
+function bewaarAccount(){
+  try{
+    localStorage.setItem(ACC_KEY, JSON.stringify(ACC));
+    localStorage.setItem(WACHT_KEY, JSON.stringify(wachtrij.slice(-60)));
+  }catch(e){}
+}
+function woordenUitCache(){
+  try{ const w = JSON.parse(localStorage.getItem(WOORD_KEY)); return Array.isArray(w) ? w : null; }
+  catch(e){ return null; }
+}
+async function apiRoep(pad, opties = {}){
+  const kop = {"Content-Type":"application/json"};
+  if(ACC.token) kop["Authorization"] = "Bearer " + ACC.token;
+  // Zonder tijdslimiet blijft een verzoek dat nooit antwoordt eeuwig hangen, en dan lijkt
+  // het scherm bevroren: de knop staat uit en er komt geen melding. Liever een fout.
+  const stop = new AbortController();
+  const klok = setTimeout(() => stop.abort(), opties.traag ? 45000 : 20000);
+  let r;
+  try{
+    r = await fetch(API + pad, {method: opties.body ? "POST" : "GET", headers: kop, signal: stop.signal,
+                                body: opties.body ? JSON.stringify(opties.body) : undefined});
+  }catch(e){
+    clearTimeout(klok);
+    return {code:0, d:null, reden: e && e.name === "AbortError"
+      ? "de server antwoordde niet op tijd" : "geen verbinding met de server"};
+  }
+  clearTimeout(klok);
+  const tekst = await r.text().catch(() => "");
+  let d = null; try{ d = JSON.parse(tekst); }catch(e){}
+  if(d === null && !r.ok){
+    // Geen JSON maar een foutpagina: dat is de hosting (bv. haar DDoS-bescherming), niet
+    // de app. Zeg dat met zoveel woorden, anders zoekt iedereen op de verkeerde plaats.
+    return {code:r.status, d:null,
+            reden:`de hosting blokkeerde dit verzoek (${r.status})` +
+                  (/DDoS|Protection/i.test(tekst) ? " — haar DDoS-bescherming" : "")};
+  }
+  return {code:r.status, d};
+}
+const redenVan = (r, terugval) => (r && r.reden) || (r && r.d && r.d.fout) || terugval;
+async function haalWoorden(){
+  const r = await apiRoep("woorden", {traag:true});          // ~275 KB, mag langer duren
+  if(r.code !== 200 || !r.d || !Array.isArray(r.d.woorden))
+    throw new Error(redenVan(r, "de woordenlijst kwam niet door"));
+  try{ localStorage.setItem(WOORD_KEY, JSON.stringify(r.d.woorden)); }
+  catch(e){ throw new Error("deze browser wil niets bewaren — staat privénavigatie aan, "
+                          + "of zijn cookies en opslag voor deze site geblokkeerd?"); }
+  // Teruglezen: een browser die stilletjes niets bewaart (privémodus) zou anders een
+  // herlaadlus opleveren — aanmelden, herladen, weer het aanmeldscherm.
+  if(!woordenUitCache())
+    throw new Error("deze browser bewaart niets tussen twee pagina's — staat privénavigatie "
+                  + "aan, of zijn cookies en opslag voor deze site geblokkeerd?");
+}
+
+const eltje = id => document.getElementById(id);
+let aanmeldModus = "aanmelden";
+
+/* Zonder devtools is een JavaScript-fout onzichtbaar: het scherm doet gewoon niets meer.
+ * Daarom komt elke fout hier in beeld — dat scheelt raden op afstand. */
+function meldFoutOpScherm(fout, waar){
+  const vak = eltje("aanmeldFout");
+  const tekst = "Er ging iets mis in de app " + (waar || "") + ": "
+              + ((fout && (fout.message || fout)) + "").slice(0, 200)
+              + " — meld dit met de knop hieronder.";
+  if(vak) vak.textContent = tekst; else alert(tekst);
+}
+window.addEventListener("error", e => {
+  // De eigen stop van hierboven is geen fout maar het normale verloop.
+  if(e && e.message && e.message.indexOf("eerst aanmelden") !== -1) return;
+  meldFoutOpScherm(e.error || e.message, "(" + (e.lineno || "?") + ")");
+});
+window.addEventListener("unhandledrejection", e => meldFoutOpScherm(e.reason, "(achtergrond)"));
+
+/* De online app leunt op localStorage: zonder opslag komt ze na het herladen opnieuw op
+ * het aanmeldscherm uit, eindeloos. Dat één keer vooraf controleren scheelt een lus die
+ * van buitenaf op een bevroren scherm lijkt. */
+function opslagWerkt(){
+  try{
+    localStorage.setItem("verba.proef", "1");
+    const ok = localStorage.getItem("verba.proef") === "1";
+    localStorage.removeItem("verba.proef");
+    return ok;
+  }catch(e){ return false; }
+}
+
+function toonAanmeld(bericht){
+  const s = eltje("aanmeldScherm"); if(!s) return;
+  s.hidden = false;
+  eltje("aanmeldFout").textContent = bericht || "";
+  eltje("inJoincode").focus();
+}
+function wisselAanmeld(){
+  if(!eltje("aanmeldKop") || !eltje("btnAanmeld")) return meldFoutOpScherm("scherm onvolledig", "bij wisselen");
+  aanmeldModus = aanmeldModus === "aanmelden" ? "inloggen" : "aanmelden";
+  eltje("btnAanmeld").textContent = aanmeldModus === "aanmelden" ? "Aanmelden" : "Inloggen";
+  eltje("btnWissel").textContent  = aanmeldModus === "aanmelden"
+    ? "Ik heb hier al een account" : "Ik ben nieuw hier";
+  eltje("aanmeldKop").textContent = aanmeldModus === "aanmelden"
+    ? "Nieuw account aanmaken" : "Inloggen op dit toestel";
+  eltje("aanmeldUitleg").textContent = aanmeldModus === "aanmelden"
+    ? "Je hebt een klascode nodig om verder te kunnen. Die krijg je van wie deze app voor je klas beheert."
+    : "Vul dezelfde klascode, naam en PIN in als op je andere toestel.";
+  eltje("aanmeldFout").textContent = "";
+}
+async function doeAanmeldForm(){
+  const knop = eltje("btnAanmeld"), fout = eltje("aanmeldFout");
+  const joincode = eltje("inJoincode").value.trim();
+  const naam = eltje("inNaam").value.trim();
+  const pin = eltje("inPin").value.trim();
+  if(!joincode || !naam || !pin){ fout.textContent = "Vul alle drie de velden in."; return; }
+  knop.disabled = true; fout.textContent = "Even geduld…";
+  try{
+    let r = await apiRoep(aanmeldModus, {body:{joincode, naam, pin}});
+    let {code, d} = r;
+    // Bestaat die naam al in deze klas, dan wilde hij inloggen — bijvoorbeeld omdat zijn
+    // account vooraf aangemaakt is. Dat meteen zelf proberen is vriendelijker dan hem
+    // "kies een andere naam" voorschotelen terwijl het zijn eigen naam is.
+    if(code === 409 && aanmeldModus === "aanmelden"){
+      wisselAanmeld();
+      r = await apiRoep("inloggen", {body:{joincode, naam, pin}});
+      ({code, d} = r);
+      if(code >= 400) throw new Error(r.reden
+        || "Die naam bestaat al in deze klas — dan is dit je account. Klopt je PIN? "
+         + "Vul hem opnieuw in en klik op Inloggen.");
+    }
+    if(code !== 200 && code !== 201) throw new Error(redenVan(r, "dat lukte niet"));
+    ACC = {token:d.token, naam:d.naam, klas:d.klas, rev:0, syncedTot:null};
+    bewaarAccount();
+    if(!localStorage.getItem(ACC_KEY))
+      throw new Error("deze browser bewaart niets — staat privénavigatie aan, of zijn "
+                    + "cookies en opslag voor deze site geblokkeerd?");
+    await haalWoorden();
+    location.reload();                     // met de woorden in de kast start de app gewoon op
+  }catch(e){
+    fout.textContent = (e && e.message) || "dat lukte niet";
+  }finally{
+    knop.disabled = false;                 // nooit een knop die uit blijft staan
+  }
+}
+/* Een zelftest die de gebruiker zélf kan draaien: vertelt in gewone taal wat er stuk is,
+ * en levert precies de regels die ik nodig heb om mee te kijken zonder devtools. */
+async function zelftest(){
+  const uit = eltje("zelftestUit");
+  uit.hidden = false;
+  uit.textContent = "bezig…";
+  const regels = [];
+  regels.push("bouw:     " + (eltje("bouwStempel") ? eltje("bouwStempel").textContent : "?"));
+  regels.push("adres:    " + location.origin + location.pathname);
+  regels.push("browser:  " + navigator.userAgent.slice(0, 90));
+  let opslag = "ja";
+  try{
+    localStorage.setItem("verba.proef", "1");
+    if(localStorage.getItem("verba.proef") !== "1") opslag = "NEE (schrijft niet weg)";
+    localStorage.removeItem("verba.proef");
+  }catch(e){ opslag = "NEE (" + e.name + ")"; }
+  regels.push("opslag:   " + opslag);
+  regels.push("woorden:  " + (woordenUitCache() ? "in de kast" : "nog niet opgehaald"));
+  regels.push("account:  " + (ACC.token ? ACC.naam + " / " + ACC.klas : "niet aangemeld"));
+  try{
+    const t0 = Date.now();
+    const r = await apiRoep("ping");
+    const echt = r.code === 200 && r.d && r.d.verba;   // 200 met HTML is geen goed antwoord
+    regels.push("server:   " + (echt ? "bereikbaar" : "FOUT " + (r.code || "geen antwoord"))
+                + " (" + (Date.now() - t0) + " ms)" + (r.reden ? " — " + r.reden : ""));
+  }catch(e){ regels.push("server:   onbereikbaar — " + (e && e.message)); }
+  uit.textContent = regels.join("\n");
+}
+
+function startAanmelden(){
+  // Eén afhandelaar op het omhulsel, niet drie losse bindingen: een ontbrekend element
+  // legde anders alles stil wat er ná die binding kwam — de knop werkte, de twee links
+  // niet. Delegatie kan dat niet overkomen, en elke fout komt op het scherm terecht.
+  const scherm = eltje("aanmeldScherm");
+  scherm.addEventListener("click", e => {
+    const knop = e.target && e.target.closest ? e.target.closest("button") : null;
+    if(!knop) return;
+    try{
+      if(knop.id === "btnAanmeld")  { e.preventDefault(); doeAanmeldForm(); }
+      if(knop.id === "btnWissel")   { e.preventDefault(); wisselAanmeld(); }
+      if(knop.id === "btnZelftest") { e.preventDefault(); zelftest(); }
+    }catch(fout){ meldFoutOpScherm(fout, "bij het klikken op " + (knop.id || "een knop")); }
+  });
+  scherm.addEventListener("keydown", e => { if(e.key === "Enter") doeAanmeldForm(); });
+
+  if(!opslagWerkt()){
+    eltje("btnAanmeld").disabled = true;
+    toonAanmeld("Deze browser mag niets bewaren voor deze site, en dan kan de online versie "
+      + "niet werken. Zet privénavigatie uit, of sta cookies en opslag toe voor steeman.be. "
+      + "Liever niets instellen? Gebruik dan de offline versie: verba-offline.html.");
+    return;
+  }
+  if(ACC.token){
+    // Wel een account, maar geen woorden (nieuwe browser, of opslag geleegd). Eén poging,
+    // geen lus: mislukt het, dan moet hij het zelf opnieuw kunnen proberen.
+    let alGeprobeerd = false;
+    try{ alGeprobeerd = sessionStorage.getItem("verba.woordenpoging") === "1"; }catch(e){}
+    if(alGeprobeerd){
+      toonAanmeld("De woordenlijst kwam niet binnen. Probeer opnieuw aan te melden.");
+      return;
+    }
+    try{ sessionStorage.setItem("verba.woordenpoging", "1"); }catch(e){}
+    toonAanmeld("Even de woordenlijst ophalen…");
+    haalWoorden().then(() => location.reload())
+                 .catch(e => toonAanmeld(e.message + " — meld je opnieuw aan."));
+    return;
+  }
+  toonAanmeld("");
+}
+laadAccount();
+/*__ONLINE_EINDE__*/
+
 /* ======================= DATA ======================= */
 const W = /*__DATA__*/;
+
+/*__ONLINE_BEGIN__*/
+/* Geen woorden = niet aangemeld. De app start hier niet op; alles hieronder blijft
+   ongelezen tot er een geldige klascode is geweest (§11.36). */
+if(!Array.isArray(W) || !W.length){ startAanmelden(); throw new Error("verba: eerst aanmelden"); }
+/*__ONLINE_EINDE__*/
 
 /* ======================= AFGELEIDE INDEXEN ======================= */
 const BY_NR = {};                 // nr -> woord
@@ -2063,7 +2381,8 @@ function checkBadges(ctx){
   for(const b of BADGES){
     if(S.badges[b.id]) continue;
     let ok = false; try{ ok = !!b.ok(ctx); }catch(e){}
-    if(ok){ S.badges[b.id] = new Date().toISOString(); nieuw.push(b); }
+    if(ok){ S.badges[b.id] = new Date().toISOString(); nieuw.push(b);
+            /*__ONLINE_BEGIN__*/ logGebeurtenis("badge", {wat:b.id}); /*__ONLINE_EINDE__*/ }
   }
   const t = checkTesserae();
   bewaar();
@@ -2073,7 +2392,9 @@ function checkTesserae(){
   for(const t of TESSERAE){
     if(S.tesserae[t.id]) continue;
     let ok = false; try{ ok = !!t.ok(); }catch(e){}
-    if(ok){ S.tesserae[t.id] = new Date().toISOString(); return t; }   // hoogstens één
+    if(ok){ S.tesserae[t.id] = new Date().toISOString();
+            /*__ONLINE_BEGIN__*/ logGebeurtenis("tessera", {wat:t.id}); /*__ONLINE_EINDE__*/
+            return t; }   // hoogstens één
   }
   return null;
 }
@@ -2677,6 +2998,11 @@ function eindRonde(){
   const res = checkBadges({ronde:true, fout:Q.fout, bijna:Q.bijna, aantal:beantwoord,
                            startUur:new Date(Q.start).getHours(), uur:new Date().getHours()});
   bewaar();
+  /*__ONLINE_BEGIN__*/
+  logGebeurtenis("ronde", {vragen:beantwoord, juist:Q.goed, xp:Q.xp,
+                           omhoog:new Set(Q.omhoog).size});
+  syncNu();                                   // per ronde, niet per vraag (§13.5)
+  /*__ONLINE_EINDE__*/
 
   const omhoog = Array.from(new Set(Q.omhoog));
   const doel = dagdoelStatus();
@@ -3220,6 +3546,128 @@ combo = S.profiel.combo|0; updateCombo();   // §5.2: de combo overleeft ook het
 updateHeader();
 renderHome();
 if(!opslagOK) toonOpslagWaarsch();
+
+/*__ONLINE_BEGIN__*/
+/* ======================= ONLINE: SYNCHRONISEREN (§13.5) =======================
+ * Offline-first: alles hierboven werkt zonder deze code. Dit is uitsluitend "en stuur
+ * het ook naar de server". Geen netwerk = de wijziging blijft staan en gaat later weg.
+ */
+let syncBezig = false, syncFout = null, syncGoed = null;
+
+/* De zin zelf maakt de server (§13.7) — hier alleen wát er gebeurde en de cijfers. */
+function logGebeurtenis(soort, cijfers){
+  if(!ACC.token) return;
+  wachtrij.push({soort, cijfers}); bewaarAccount();
+}
+
+/* Alleen wat er sinds de vorige geslaagde sync veranderd is (§13.5). Items dragen hun
+   eigen tijdstempel, dus de wijziging is gratis af te leiden — geen aparte boekhouding. */
+function bouwWijziging(){
+  const w = {app:"verba", version:1, profiel:S.profiel, badges:S.badges, tesserae:S.tesserae,
+             secties:S.secties, examen:S.examen, items:{}};
+  // Instellingen van een vers toestel mogen die van de server niet overschrijven: pas
+  // meesturen zodra hier iets geleerd of eerder gesynct is (laatste schrijver wint, §13.5).
+  if(ACC.syncedTot || (S.profiel.xp|0) > 0) w.settings = S.settings;
+  for(const k in S.items){
+    const it = S.items[k];
+    // Een item dat nog nooit iets is tegengekomen draagt geen informatie: dat zijn er
+    // 1806 en ze zouden elke sync 200 KB nutteloos verkeer opleveren (§13.5).
+    if(!it.laatstGezien && !(it.box|0) && !(it.juist|0) && !(it.fout|0)) continue;
+    if(!ACC.syncedTot || !it.laatstGezien || it.laatstGezien >= ACC.syncedTot) w.items[k] = it;
+  }
+  return w;
+}
+
+function herteken(){
+  pasAnimToe(); herbouwPak();
+  combo = S.profiel.combo|0; updateCombo(); updateHeader();
+  if($("#scr-home").classList.contains("on")) renderHome();
+}
+
+let syncLoopt = null;
+async function syncNu(){
+  if(!ACC.token) return;
+  // Loopt er al een sync? Dan wachten we die af en syncen we daarna alsnog — anders
+  // verdwijnt de ronde die net gespeeld werd stilletjes uit beeld tot de volgende keer.
+  if(syncLoopt){ await syncLoopt.catch(() => {}); }
+  syncLoopt = doeSync();
+  return syncLoopt;
+}
+async function doeSync(){
+  if(syncBezig) return;
+  syncBezig = true; toonSync();
+  try{
+    const {code, d} = await apiRoep("sync", {body:{basisRev:ACC.rev, wijziging:bouwWijziging(),
+                                                   gebeurtenissen:wachtrij.slice(0, 20)}});
+    if(code === 401){
+      // Token niet meer geldig (bv. PIN gereset). Niet stilletjes herladen — dat oogt als
+      // een lus; wél zeggen wat er aan de hand is en het aanmeldscherm tonen.
+      ACC = {token:null, naam:null, klas:null, rev:0, syncedTot:null};
+      wachtrij = []; bewaarAccount();
+      const s = $("#aanmeldScherm");
+      if(s){ s.hidden = false; $("#aanmeldFout").textContent =
+        "Je bent afgemeld op dit toestel. Meld je opnieuw aan — je voortgang staat veilig op de server."; }
+      return;
+    }
+    if(code !== 200) throw new Error((d && d.fout) || ("de server antwoordde " + code));
+    ACC.rev = d.rev|0;
+    ACC.syncedTot = new Date().toISOString();
+    wachtrij = wachtrij.slice(20);
+    if(d.staat){ zetSave(d.staat); bewaar(); herteken(); }
+    else if(d.profiel){ Object.assign(S.profiel, d.profiel); bewaar(); updateHeader(); }
+    bewaarAccount();
+    syncFout = null; syncGoed = new Date();
+  }catch(e){
+    syncFout = (e && e.message) || "geen verbinding";
+  }finally{
+    syncBezig = false; toonSync();
+  }
+}
+
+function toonSync(){
+  const pil = $("#syncPil"); if(!pil) return;
+  pil.className = "syncpil" + (syncBezig ? " wacht" : syncFout ? " stuk" : "");
+  pil.lastElementChild.textContent = syncBezig ? "bezig…"
+    : syncFout ? "wacht op verbinding"
+    : syncGoed ? "alles bewaard" : "nog niet gesynchroniseerd";
+  const wie = $("#accWie");
+  if(wie) wie.textContent = ACC.naam ? `${ACC.naam} — klas ${ACC.klas}` : "";
+}
+
+function afmelden(stil){
+  ACC = {token:null, naam:null, klas:null, rev:0, syncedTot:null};
+  wachtrij = [];
+  bewaarAccount();
+  try{ localStorage.removeItem(WOORD_KEY); }catch(e){}   // zonder account geen woordenlijst
+  location.reload();
+}
+
+function startOnline(){
+  $("#accBlok").hidden = false;
+  const uitleg = $("#lokaalUitleg");
+  if(uitleg) uitleg.textContent = "Je voortgang staat ook centraal op de server: je kan op "
+    + "eender welk toestel verder waar je gestopt bent. Een backup blijft een extra vangnet.";
+  $("#btnSyncNu").addEventListener("click", syncNu);
+  $("#btnAfmeld").addEventListener("click", () => {
+    if(confirm("Afmelden op dit toestel? Je voortgang blijft op de server staan.")) afmelden();
+  });
+  // Wegschrijven bij het verlaten van de pagina: dan staat de ronde van daarnet al op de
+  // server voor hij de tablet openklapt (§13.5).
+  document.addEventListener("visibilitychange", () => { if(document.hidden) syncNu(); });
+  window.addEventListener("online", syncNu);
+  try{ sessionStorage.removeItem("verba.woordenpoging"); }catch(e){}
+  // De app draait: het aanmeldscherm hoort weg, wat de stijl er ook van vindt.
+  const aanmeld = $("#aanmeldScherm");
+  if(aanmeld){ aanmeld.hidden = true; aanmeld.style.display = "none"; }
+  toonSync();
+  // Twee signalen, want de schermen staan al in de HTML en daar valt niets aan af te
+  // lezen: "online-klaar" = de app draait, "data-verba-sync" = de eerste sync is rond
+  // (geslaagd of niet). Smoke-10 wacht op het tweede voor het iets vergelijkt.
+  document.documentElement.setAttribute("data-verba", "online-klaar");
+  syncNu().finally(() => document.documentElement.setAttribute("data-verba-sync", "klaar"));
+}
+startOnline();
+/*__ONLINE_EINDE__*/
 </script>
 </body>
 </html>
