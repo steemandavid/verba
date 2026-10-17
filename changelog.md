@@ -1,5 +1,39 @@
 # Changelog — verba (VERBA)
 
+## 2026-10-17 — Klascode KLASCODE een maand ongeldig: onbedoelde willekeurige code van 13 september hersteld
+
+### Gevraagd
+*"Wat is de klascode voor Lucius?"* — en toen die afketste (*"de klascode is ongeldig"*): wat
+is er stuk, en kan het zonder gevolgen voor de vier leerlingen in de klas?
+
+### Oorzaak (uit het logboek van klas 14)
+```
+2026-09-13 16:54:12  klas-nieuw      "Latijn — Caput 1-7" aangemaakt
+2026-09-13 16:56:34  code-gewijzigd  eigen code KLASCODE ingesteld
+2026-09-13 17:19:33  klas-hernoemd   heet voortaan "KLASCODE"
+2026-09-13 17:19:34  code-gewijzigd  de vorige werkt niet meer   ← de boosdoener
+```
+Die laatste wijziging was `beheer/code` **zonder eigen code**: de knop "Nieuwe code" op de
+beheerpagina stuurt `code: ""` mee (server/beheer/index.html), en dan maakt de server een
+willekeurige code. Sinds 17:19:34 stond er dus een onbekende 8-tekencode in de database en
+was `KLASCODE` al een maand ongeldig. Niemand merkte het, omdat iedereen die al was aangemeld
+via een token bleef werken — de code wordt pas aangeroepen op een nieuw toestel. Het
+eerdere changelog-item *"die van Lucius is KLASCODE"* was sindsdien feitelijk achterhaald.
+
+### Hersteld
+- Via de API `beheer/code` de code voor klas 14 weer op **KLASCODE** gezet (die actie herschetst
+  de hash met de huidige peper én zet `actief = 1`; klasnaam, accounts, PINs en voortgang
+  blijven ongemoeid — al ingelogde toestellen hangen aan een token, niet aan de code).
+- End-to-end gecontroleerd: een echte `aanmelden` met `KLASCODE` gaf een token terug; het
+  wegwerpaccount dat daarvoor nodig was, is direct daarna via `beheer/wissen` weer
+  opgeruimd (staat als zodanig in het logboek).
+
+### Les
+De knop "Nieuwe code" is geen weergave maar een **actie**: één klik vervangt de klascode
+door een willekeurige — precies zo is `KLASCODE` in september verloren gegaan. Bij
+klascode-problemen eerst het logboek lezen (`code-gewijzigd`-regels): de database, niet de
+changelog, is de waarheid over welke code geldt.
+
 ## 2026-10-03 — Project hernoemd naar verba; comites: aanmoediging op dipmomenten (spec 1.12, §9.6)
 
 ### Gevraagd
