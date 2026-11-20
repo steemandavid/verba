@@ -1533,6 +1533,7 @@ Van **elke speler en elke actie** blijft een spoor dat leesbaar is zonder databa
 |---|---|
 | `/verba/` | de **online build** — het aanmeldscherm, `noindex`, geen woorddata |
 | `/verba/verba-offline.html` | de offline build, waar de downloadknop naar wijst |
+| `/verba/.htaccess` | stuurt `Cache-Control: no-cache` mee met elke `.html` (mod_headers, in `<IfModule>`). Zonder die kop houdt een browser na een uitrol dagenlang de oude pagina vast; nu controleert hij elke keer en krijgt hij een goedkope 304 als er niets veranderd is. De bron staat in `server/verba.htaccess`. |
 | `/verba/api/v1/` | de API; `config.php` en `woorden.php` staan hier ook, maar geven bij een directe aanvraag niets prijs |
 | `/verba-test/` | dezelfde online build als staging, waar `smoke-10` tegen draait |
 

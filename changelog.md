@@ -1,5 +1,71 @@
 # Changelog — verba (VERBA)
 
+## 2026-11-20 — Eigen reeks: leerpakket van woord X tot woord Y (spec 1.13, §4.2a)
+
+### Gevraagd
+Lucius moet soms een blok woorden leren dat niet samenvalt met een caput of sectie
+(bv. "woord 214 tot 260"). Hij wil het pakket kunnen kiezen door het **eerste en laatste
+woord** op te geven, per woord of per nummer. Eerst voorstellen, daarna gekozen: nummers
+én woorden, **één reeks tegelijk**, en de **recente reeksen** als chips.
+
+### Waarom het eenvoudig kon
+De hele leermotor draait op een platte lijst woordnummers (`PAK`, uit `pakketNrs()`), en
+de nummers 1–1051 volgen de volgorde van het boek. Een reeks is dus gewoon een interval;
+Verder leren, Zwakke plekken, Blitz, dagdoel, Ontdek en het mozaïek volgen vanzelf.
+
+### Gebouwd (`sjabloon.html`)
+| Onderdeel | Wat |
+| --- | --- |
+| Blok "Eigen reeks" | bovenaan de pakketselector: velden *van* / *tot*, uitlegregel, knoppen *Alleen deze* en *+ Erbij*, actieve reeks met "× Reeks weg", recente chips |
+| Zoeken (`zoekReeksWoord`) | macron-ongevoelig (`norm`), rang: exact kopwoord → kopwoord begint ermee → lemma begint ermee → kopwoord bevat → vertaling bevat (vanaf 3 letters); max 8 suggesties met nummer, lemma, vertaling, sectie. De drie `cum`'s zijn apart te kiezen |
+| Invoer | nummer, of woord via muis/tik/pijltjes+Enter; zonder keuze de eerste suggestie (de uitlegregel zegt welk woord). Omgekeerd ingevuld = omgedraaid. Buiten 1–1051 of onbekend woord = melding, knoppen uit |
+| Pakket | `pakketNrs()` = vereniging van secties en reeks, zonder dubbels, in boekvolgorde; nieuw `PAKSET` voor het mozaïek (cellen buiten de reeks gedimd) |
+| Header | `pakketKort()`: "nr. 214–260 · 47 woorden" of "Caput I + reeks · … woorden" |
+| *Niets* / *Alles* | wissen ook de reeks |
+| Opslag | `settings.reeks` (`[van,tot]`/`null`) en `settings.recenteReeksen` (max 5, nieuwste eerst, ontdubbeld); gevalideerd in `zetSave` |
+
+Bewust **niet** in `settings.pakket`: de lader filtert onbekende sectiesleutels weg, dus een
+oudere gecachete online client zou de reeks stil wissen en terugsyncen. Een apart veld
+overleeft dat (`Object.assign` op settings houdt onbekende velden). Verover en het examen
+blijven per sectie/deel.
+
+### Documentatie en tests
+- Spec **1.13**: nieuw §4.2a, §4.2 (header), §8.2 (schema), aanvaardingscriterium 51.
+- README (functielijst + testoverzicht), `test/LEESMIJ.txt`.
+- Nieuw `test/smoke-17-eigen-reeks.js`: 33 checks (zoeken, invoer, Alleen deze/Erbij,
+  header, chips, leermotor/Ontdek/mozaïek, validatie van kapotte saves, 360 px). Alle
+  offline suites groen; 10–12 niet gedraaid (vragen `VERBA_BEHEER`).
+- Visueel nagekeken op 1280 en 380 px; "tot" sprong op smal scherm los van zijn veld en
+  de samenvatting zei "0 secties + reeks": beide gefixt.
+
+### Uitrol
+Commit `fbd5e53`, geüpload via FTPS: `verba-online/index.html` → `/verba/index.html`,
+`verba/index.html` → `/verba/verba-offline.html`. Teruggehaald met `?v=$RANDOM`: zelfde
+grootte (790 992 / 991 026 bytes), v1.13, bouwstempel `20-11 08:19`.
+
+### "Ik zie het niet" — browsercache
+De server had de nieuwe versie, maar de browser toonde de oude. Oorzaak: de server stuurde
+**geen Cache-Control**, dus de browser cachet heuristisch (~10 % van de leeftijd van het
+vorige bestand: 47 dagen → ~4–5 dagen). Opgelost met `/verba/.htaccess` (bron:
+`server/verba.htaccess`):
+
+```apache
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+```
+Gecontroleerd: `/verba/`, `index.html` en `verba-offline.html` sturen nu `Cache-Control:
+no-cache`; de API antwoordt nog gewoon (eigen `no-store`). De 403 op `/verba/api/` is een
+geweigerde maplijst, los hiervan. Toegevoegd aan spec §13.8a.
+
+### Notes
+- Wie de oude versie al in cache had, heeft **één keer** een harde herlaad nodig
+  (Ctrl+Shift+R; op tablet/gsm tab sluiten en opnieuw openen, of sitegegevens wissen,
+  wat ook afmeldt). Daarna komen uitrollen meteen door.
+- Na een volgende uitrol checken: `curl -sI https://www.steeman.be/verba/ | grep -i cache-control`.
+
 ## 2026-10-17 — Klascode KLASCODE een maand ongeldig: onbedoelde willekeurige code van 13 september hersteld
 
 ### Gevraagd

@@ -1,0 +1,7 @@
+# VERBA: de HTML-pagina's altijd opnieuw laten controleren (ETag -> 304 als er niets veranderd is),
+# anders houdt de browser na een uitrol dagenlang de oude versie vast.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
