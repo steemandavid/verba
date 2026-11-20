@@ -4,8 +4,9 @@
 
 | | |
 |---|---|
-| Versie | 1.12 |
-| Datum | 3 oktober 2026 |
+| Versie | 1.13 |
+| Datum | 20 november 2026 |
+| Wijziging t.o.v. 1.12 | **Eigen reeks** (nieuw §4.2a): een toets gaat soms over "woord 214 tot 260", dwars door de secties heen. In de pakketselector staat nu een blok *van … tot …*: beide velden nemen een **nummer** of een **woord** (macron-ongevoelig, met een suggestielijst die bij dubbele woorden zoals *cum* het nummer en de sectie toont). *Alleen deze* maakt de reeks het hele pakket, *+ Erbij* zet ze naast de aangevinkte secties. Hoogstens één reeks tegelijk. De laatste vijf reeksen blijven als chips staan om er met één tik naar terug te gaan. Nieuwe velden `settings.reeks` en `settings.recenteReeksen` (§8.2). |
 | Wijziging t.o.v. 1.11 | **Comites** (nieuw §9.6): zeven kleine figuurtjes uit de Romeinse wereld — het uiltje van Minerva, een legionair, een gladiator, een augur, een Vestaalse maagd, Iuppiter en Mercurius — die op **dipmomenten** even linksonder opduiken met één droge zin: na drie fouten op rij, als een lange combo breekt, bij een woord dat blijft terugvechten, halverwege een moeizame ronde, na een zware ronde en bij een terugkeer na een paar dagen. Uitdrukkelijk **geen beloning**: geen XP, geen goud, geen geluid. Ze blokkeren niets, komen hoogstens één keer per ronde, nooit in Blitz of een toets, en hebben een eigen uitknop (§6.8, §8.2). Getekend op **32×32** in plaats van de 16×16 van de tesserae, zodat een uil ook echt een uil is. Het project heet voortaan `verba` (repo en map). |
 | Wijziging t.o.v. 1.10 | **Easter egg "Cloāca Maxima"** (nieuw §6.3a): wie in Ontdek een schuttingwoord intikt (`flatus`, `scheet`, `kont`…), vindt een geheime lade met 21 echte klassieke woorden die níét in het boek staan — van *crepitus* tot *furcifer* — elk met een weetje uit de bronnen. Bewust **buiten** de leermotor: geen nummer, geen Leitner, geen XP, niets in de save, en `woordenlijst.md` blijft het boek. Meteen gefixt: een klik op een rij in Ontdek vlak na het typen ging verloren (§6.3). |
 | Wijziging t.o.v. 1.9 | **De levelladder is verdubbeld en vertraagd** (§5.1). In de praktijk bleek ze in ongeveer een week uitgespeeld: twintig levels en 19 000 XP zijn te weinig voor een schooljaar. Er komen **20 levels bij, tot 40**, en de nieuwe twintig worden stelselmatig duurder — level 40 ligt op 461 000 XP. De eerste twintig levels houden **exact** hun oude namen en drempels, zodat niemand een rang verliest die hij al had. De nieuwe rangen zijn geen nieuwe carrière bovenop Iuppiter (daarboven staat niets) maar de **epitheta van Iuppiter zelf**, van *Custōs* tot *Optimus Maximus*. |
@@ -183,7 +184,23 @@ Bij het beoordelen wordt **zowel de gedrukte als de uitgeschreven vorm** aanvaar
 - **De voortgang is globaal, de selectie niet.** Boxen worden per `nr:richting` bewaard, los van welk pakket actief was. Van pakket wisselen verliest dus nooit iets, en een woord dat in twee toetsen voorkomt hoeft maar één keer geleerd te worden.
 - Standaard bij een leeg profiel: **de secties van Caput 1**.
 - Is het pakket leeg, dan start er geen ronde en zegt de app dat, met een knop naar de selector.
-- De header toont altijd compact wat actief is (bv. *"Caput 1 · 259 woorden"* of *"3 secties · 78 woorden"*).
+- De header toont altijd compact wat actief is (bv. *"Caput 1 · 259 woorden"* of *"3 secties · 78 woorden"*; met een eigen reeks *"nr. 214–260 · 47 woorden"* of *"3 secties + reeks · 125 woorden"*, zie §4.2a).
+- Naast de secties kan het pakket één **eigen reeks** bevatten (§4.2a). Het actieve pakket is dan de vereniging van beide, zonder dubbels en in de volgorde van het boek.
+
+### 4.2a Eigen reeks: van woord X tot woord Y
+
+Een toets valt niet altijd samen met een sectie: de leerkracht kan net zo goed "woord 214 tot 260" opgeven. Omdat de nummers 1–1051 de volgorde van het boek volgen, is zo'n reeks gewoon een interval van nummers.
+
+- **Waar.** Bovenaan de pakketselector, boven de caputs: een blok *"Eigen reeks: van woord … tot woord …"* met twee velden, een regel uitleg en twee knoppen.
+- **Wat een veld aanneemt.** Een **nummer** (`214`) of een **woord**. Een woord wordt macron-ongevoelig gezocht (`credere` = `crēdere`) in het kopwoord en het volledige lemma, en vanaf drie letters ook in de Nederlandse vertaling. Onder het veld verschijnt een **suggestielijst** van hoogstens acht woorden, gerangschikt: exact kopwoord, kopwoord begint ermee, lemma begint ermee, kopwoord bevat het, vertaling bevat het; bij gelijke rang op nummer. Elke suggestie toont nummer, lemma, vertaling en sectie, zodat woorden die meer dan één keer in de lijst staan (`cum` 3×, `bonus`, `magnus`, `malus`, `contrā` 2×) te onderscheiden zijn. Kiezen kan met muis, tik of pijltjes + Enter; het veld toont dan `214 · crēdere`. Wie niets kiest, krijgt de eerste suggestie, en de uitlegregel zegt welk woord dat is.
+- **Uitlegregel.** Toont live wat de twee velden opleveren: *"**214** crēdere → **260** vincere · 47 woorden · secties 2.1 t/m 2.3"*. Staat de eerste na de tweede, dan wordt de reeks omgedraaid en staat er *(omgedraaid)* bij. Een nummer buiten 1–1051 of een woord dat niets oplevert geeft een melding, en de knoppen blijven uit.
+- **Alleen deze** maakt de reeks het hele pakket: de vinkjes van de secties gaan uit. Dit is het gewone geval ("voor vrijdag: woord X tot Y"). Enter in een veld met een geldige reeks doet hetzelfde.
+- **+ Erbij** zet de reeks naast de aangevinkte secties.
+- **Eén reeks tegelijk.** Een nieuwe reeks vervangt de vorige. Onder de knoppen staat de actieve reeks met een knop *"× Reeks weg"*. *Niets* wist ook de reeks; *Alles* wist ze eveneens (alle 1051 woorden omvat elke reeks).
+- **Recent.** De laatste **vijf** toegepaste reeksen staan als chips (*"214–260 · crēdere → vincere"*), nieuwste eerst, zonder dubbels. Eén tik op een chip = *Alleen deze* met die reeks; een × haalt de chip weg. De chip van de actieve reeks is goud omrand.
+- **Wat de reeks volgt.** Alles wat het actieve pakket gebruikt: Verder leren, Zwakke plekken, Blitz, het dagdoel, Ontdek (*Actief pakket*) en het mozaïek (cellen buiten het pakket gedimd). **Verover** en het examen blijven per sectie en per deel (§6.6): die toetsen zijn vaste eenheden.
+- **Opslag.** `settings.reeks` (`[van, tot]` of `null`) en `settings.recenteReeksen` (lijst van `[van, tot]`), §8.2. Bij het laden wordt een kapotte of onbestaande reeks stil `null`, een omgekeerde omgedraaid en een kommagetal afgerond. Ze staan **niet** in `settings.pakket`: de lader van oudere versies laat onbekende sectiesleutels vallen en zou een reeks daar stil wissen en zo terugsyncen.
+- **Online.** De reeks hoort bij de instellingen en loopt dus mee naar het andere toestel (laatste schrijver wint, §13.5). Het zoeken gebeurt in de woordenlijst die pas na het aanmelden binnenkomt, dus §13.2a blijft gelden.
 
 ### 4.3 Leitner-systeem (spaced repetition)
 
@@ -964,6 +981,8 @@ dan is dat geen kennisfout maar een leesfout.
     "typAandeel": "gemiddeld",        // "weinig" | "gemiddeld" | "veel" (§4.6)
     "tempo": "auto",                  // "auto" | "rustig" | "normaal" | "snel" (§4.4)
     "pakket": ["1.0", "1.1", "1.2"],  // sectiesleutels; leeg = niets geselecteerd
+    "reeks": [214, 260],              // eigen reeks van/tot (§4.2a), of null
+    "recenteReeksen": [[214, 260], [1, 40]],  // hoogstens 5, nieuwste eerst
     "mozDicht": ["Caput 2 · Liefde"]  // caputs die in "Jouw woordenlijst" dicht staan (§6.1);
                                       // leeg = alles open
   },
@@ -1333,6 +1352,7 @@ verba/
 48. Het geslacht hoort bij de genitiefvraag (§7.2a). 343 van de 345 zelfstandige naamwoorden dragen er een — 153 gedrukt, 190 afgeleid en gemarkeerd met `ga`; alleen `alter` (174) en `plērīque` (247) niet. Een afgeleid geslacht staat in `vol` maar nooit in `v`. Bij alle 343 is de vorm zonder geslacht **fout** met "vergeten" als reden, is **elk ander geslacht fout**, is elk van de notatievarianten (`m`, `m.`, `mannelijk`, `masc.`, `m/v`, `m. en v.`, met of zonder `mv.`) juist, en blijft de volledige vorm juist — met en zonder macrons en scheidingstekens, en in strenge modus inclusief het geslacht. De vraagkop noemt het geslacht bij elk van die woorden, en 341 van de 343 meerkeuzevragen dragen een geslachtsvalstrik. `maak-data.py` weigert te bouwen als een `znw` zonder geslacht opduikt. Smoke-14 meet dit.
 49. De easter egg Cloāca Maxima (§6.3a) opent bij een sleutel in Ontdek en niet bij een gewone zoekterm, toont 21 flashcards met weetje en zonder woordnummer, en laat de save en de 1051 boekwoorden ongemoeid. Smoke-15 meet dit.
 50. De comites van §9.6 verschijnen op elk van de zes signalen en op geen ander moment: drie fouten op rij geven er één, ook met een "bijna" ertussen, maar fout–juist–fout–fout niet; in Blitz en een veroveringstoets nooit; hoogstens één per ronde en nooit binnen `COMES_PAUZE` van de vorige; nooit met *Aanmoedigingen* uit. Een comes verandert geen enkele teller (box, combo, XP, tempo-index), vangt geen klik af (`pointer-events: none`), staat in een `aria-live`-regio en is na 4,5 s weg. Hetzelfde figuur en dezelfde zin komen nooit twee keer na elkaar. Alle zeven figuren zijn 32×32 en hebben ogen om mee te knipperen. Smoke-16 meet dit.
+51. De eigen reeks van §4.2a: `214` tot `260` geeft een pakket van precies 47 woorden in boekvolgorde, en *Alleen deze* zet de vinkjes uit; omgekeerd ingevuld geeft hetzelfde. Een woord vinden kan met of zonder macron, en de drie `cum`'s zijn elk apart te kiezen. *+ Erbij* geeft de vereniging met de secties, zonder dubbels. Vragen, Ontdek en het mozaïek volgen de reeks. Er blijven hoogstens vijf recente reeksen, zonder dubbels. Een kapotte reeks in een save valt stil weg en een save zonder de velden laadt gewoon. Op 360 px breed steekt niets uit. Smoke-17 meet dit.
 
 ---
 

@@ -19,6 +19,9 @@ builds uit dezelfde bron**:
 
 - **Verder leren** — rondes van 10/15/20 vragen uit een Leitner-motor met zes boxen,
   afwisselend meerkeuze en zelf typen.
+- **Eigen reeks** — naast caputs en secties kan het leerpakket ook "van woord 214 tot 260"
+  zijn: per nummer of per woord (macron-ongevoelig, met suggesties), met de laatste vijf
+  reeksen als chips om er met één tik naar terug te gaan (§4.2a).
 - **Zwakke plekken** — een ronde die vooraf de zwakste woorden van het actieve pakket kiest.
 - **Ontdek** — vrij bladeren, zoeken en flashcards, zonder scoring.
 - **Blitz** — 60 seconden, zoveel mogelijk juiste antwoorden.
@@ -131,7 +134,8 @@ ronde door de UI), smoke-9 de herkansing bij een misgelezen vraag (alle tellers 
 ná vergeleken), smoke-13 het opdelen van een vertaling in betekenissen plus het uit de
 rotatie vallen van beheerste items, smoke-14 het geslacht bij de genitiefvraag,
 smoke-15 de verborgen lade *Cloāca Maxima* in Ontdek (spec §6.3a — niet verklappen aan de leerling),
-en smoke-16 de comites: elk signaal, en vooral wanneer ze níét mogen verschijnen.
+smoke-16 de comites: elk signaal, en vooral wanneer ze níét mogen verschijnen,
+en smoke-17 de eigen reeks (van woord X tot woord Y, per nummer of per woord).
 
 ## Herkomst van de woordenlijst
 

@@ -149,3 +149,9 @@ weg, en met animaties uit verschijnt hij zonder beweging. Over 300 verschijninge
 nooit twee keer na elkaar hetzelfde figuur of dezelfde zin. Screenshots: shots/comes-*.png.
 Let op bij `zwaar`: een vers profiel krijgt na zijn eerste ronde een badge of steentje, en
 die modal laat de comes (terecht) vervallen — de test zet daarom eerst alles op verzameld.
+
+smoke-17 (sinds 2026-11-20) bewaakt de eigen reeks van §4.2a: zoeken op woord (met en
+zonder macron, de drie cum's apart, Nederlands vanaf 3 letters), nummers en foute invoer,
+"Alleen deze" en "+ Erbij" (vereniging zonder dubbels, in boekvolgorde), de header, de vijf
+recente chips, dat vragen/Ontdek/mozaïek de reeks volgen, "Reeks weg"/"Niets"/"Alles", de
+validatie van een kapotte save, en dat er op 360 px niets uitsteekt.

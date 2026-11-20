@@ -164,6 +164,35 @@ h2::before{content:"";width:7px;height:7px;border-radius:2px;flex:none;transform
 .secrij{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:.85rem;color:var(--tx2)}
 .secrij .nm{flex:1}
 input[type=checkbox]{accent-color:var(--goud2);width:17px;height:17px;cursor:pointer;flex:none}
+/* eigen reeks: van woord X tot woord Y (§4.2a) */
+.reeks{padding:12px 15px;border-bottom:1px solid var(--lijn)}
+.reeks .titel{font-size:.8rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.reeksvelden{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reeksgroep{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0}
+.reeksveld{position:relative;flex:1 1 auto;min-width:0}
+.reeksveld input{width:100%;box-sizing:border-box}
+.reekslbl{font-size:.85rem;color:var(--tx2)}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:30;margin:0;padding:4px;
+  list-style:none;background:var(--bg2);border:1px solid var(--lijn2);border-radius:10px;
+  box-shadow:var(--schaduw);max-height:240px;overflow:auto}
+.suggest[hidden]{display:none}
+.suggest li{padding:6px 8px;border-radius:7px;cursor:pointer;font-size:.85rem;line-height:1.3}
+.suggest li .nr{color:var(--tx3);font-variant-numeric:tabular-nums;margin-right:6px}
+.suggest li .vt{color:var(--tx3);display:block;font-size:.78rem}
+.suggest li.act,.suggest li:hover{background:rgba(255,215,106,.12)}
+.reeksinfo{font-size:.83rem;color:var(--tx2);margin:8px 0 0;min-height:1.2em}
+.reeksinfo.fout{color:#ffb443}
+.reeksknoppen{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.reeksactief{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.85rem;flex-wrap:wrap}
+.recent{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.recent .lbl{font-size:.78rem;color:var(--tx3)}
+.rchip{display:inline-flex;align-items:center;border:1px solid var(--lijn);border-radius:999px;
+  background:linear-gradient(180deg,var(--bg3),var(--bg2));font-size:.8rem;overflow:hidden}
+.rchip button{background:none;border:0;color:var(--tx2);font:inherit;cursor:pointer;padding:5px 10px}
+.rchip button:hover{color:var(--tx)}
+.rchip .weg{padding:5px 9px 5px 2px;color:var(--tx3)}
+.rchip.aan{border-color:var(--goud2)}
+.rchip.aan button:first-child{color:var(--goud)}
 .dot{width:10px;height:10px;border-radius:3px;flex:none;
   box-shadow:0 0 10px -1px currentColor}
 
@@ -696,6 +725,32 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
         <button class="knop klein" id="pakNiets">Niets</button>
       </span>
     </div>
+    <div class="reeks" id="reeks">
+      <div class="titel">Eigen reeks: van woord … tot woord …</div>
+      <div class="reeksvelden">
+        <div class="reeksgroep"><span class="reekslbl">van</span>
+        <div class="reeksveld">
+          <input type="text" id="rVan" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="nr of woord" aria-label="Eerste woord van de reeks (nummer of woord)"
+                 role="combobox" aria-expanded="false" aria-controls="rVanLijst" aria-autocomplete="list">
+          <ul class="suggest" id="rVanLijst" role="listbox" hidden></ul>
+        </div></div>
+        <div class="reeksgroep"><span class="reekslbl">tot</span>
+        <div class="reeksveld">
+          <input type="text" id="rTot" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="nr of woord" aria-label="Laatste woord van de reeks (nummer of woord)"
+                 role="combobox" aria-expanded="false" aria-controls="rTotLijst" aria-autocomplete="list">
+          <ul class="suggest" id="rTotLijst" role="listbox" hidden></ul>
+        </div></div>
+      </div>
+      <p class="reeksinfo" id="rInfo" aria-live="polite"></p>
+      <div class="reeksknoppen">
+        <button class="knop klein" id="rAlleen" disabled title="Leer alleen deze reeks: de vinkjes hieronder gaan uit.">Alleen deze</button>
+        <button class="knop klein" id="rErbij" disabled title="Voeg de reeks toe aan de secties die al aangevinkt zijn.">+ Erbij</button>
+      </div>
+      <div class="reeksactief" id="rActief"></div>
+      <div class="recent" id="rRecent"></div>
+    </div>
     <div class="pakbody" id="pakBody"></div>
   </div>
 
@@ -959,7 +1014,7 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
     <hr style="border:0;border-top:1px solid var(--lijn);margin:4px 0 0">
     <div class="rij" style="justify-content:space-between;align-items:baseline">
       <button class="wissel" id="btnZelftest">Werkt het niet? Klik hier</button>
-      <span class="sub" id="bouwStempel" style="margin:0">bouw 03-10 09:50</span>
+      <span class="sub" id="bouwStempel" style="margin:0">bouw 20-11 08:19</span>
     </div>
     <pre id="zelftestUit" hidden style="white-space:pre-wrap;font-size:12px;margin:0;
       padding:10px;border:1px solid var(--lijn);border-radius:8px;overflow-x:auto"></pre>
@@ -968,7 +1023,7 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
 
 
 <footer class="colofon"><div class="wrap">
-  © 2026 Robbe en David Steeman<span class="sep">·</span>v1.12<span class="sep">·</span><a
+  © 2026 Robbe en David Steeman<span class="sep">·</span>v1.13<span class="sep">·</span><a
     href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener"
     >CC BY-NC-SA 4.0</a><span class="sep">·</span><a
     href="https://github.com/steemandavid/verba" target="_blank" rel="noopener"
@@ -2085,7 +2140,8 @@ function leegProfiel(){
     app:"verba", version:1, createdAt:new Date().toISOString(),
     settings:{toetsdatum:null, geluid:true, animaties:true, comites:true, rondelengte:15,
               strengheid:"soepel", typAandeel:"gemiddeld", tempo:"auto",
-              pakket:CAPUTS[0].secties.map(s=>s.key), mozDicht:[]},
+              pakket:CAPUTS[0].secties.map(s=>s.key), reeks:null, recenteReeksen:[],
+              mozDicht:[]},
     profiel:{xp:0, level:1, streak:0, laatsteActieveDag:null, streakGeschiedenis:[],
              combo:0, besteCombo:0, blitzRecord:0, totaalJuist:0, totaalFout:0,
              vormJuist:0, vormFout:0, typStreak:0, besteTypStreak:0, tempo:0.5,
@@ -2167,6 +2223,12 @@ function zetSave(d, uitBestand){
   S.examen = Object.assign({gehaald:false,besteScore:0}, alsObject(d.examen) || {});
   // onbekende sectiesleutels stil laten vallen
   S.settings.pakket = (Array.isArray(S.settings.pakket) ? S.settings.pakket : []).filter(k => SECTIES[k]);
+  // §4.2a: één eigen reeks [van, tot] of null; kapot = weg, omgekeerd = omgedraaid
+  S.settings.reeks = geldigeReeks(S.settings.reeks);
+  S.settings.recenteReeksen = (Array.isArray(S.settings.recenteReeksen) ? S.settings.recenteReeksen : [])
+    .map(geldigeReeks).filter(Boolean)
+    .filter((r, i, a) => a.findIndex(q => q[0] === r[0] && q[1] === r[1]) === i)
+    .slice(0, RECENT_MAX);
   // Onbekende caputnamen stil laten vallen; een lege lijst betekent "alles open" (§6.2).
   S.settings.mozDicht = (Array.isArray(S.settings.mozDicht) ? S.settings.mozDicht : [])
     .filter(n => CAPUTS.some(c => c.naam === n));
@@ -2276,13 +2338,25 @@ function goudAantal(){ let n = 0; for(const w of W) if(isGoud(w.nr)) n++; return
 function veroverdAantal(){ return ALLE_DELEN.filter(k => S.secties[k] && S.secties[k].veroverd).length; }
 
 /* --- actief pakket --- */
-function pakketNrs(){
-  const uit = [];
-  for(const k of S.settings.pakket){ const s = SECTIES[k]; if(s) uit.push(...s.nrs); }
-  return uit;
+/* Het pakket is de vereniging van de aangevinkte secties en de eigen reeks (§4.2a),
+   zonder dubbels en in de volgorde van het boek. */
+const RECENT_MAX = 5;
+function geldigeReeks(r){
+  if(!Array.isArray(r) || r.length !== 2) return null;
+  let a = Math.round(+r[0]), b = Math.round(+r[1]);
+  if(!BY_NR[a] || !BY_NR[b]) return null;
+  if(a > b) [a, b] = [b, a];
+  return [a, b];
 }
-let PAK = [];                       // cache van pakketNrs()
-function herbouwPak(){ PAK = pakketNrs(); }
+function pakketNrs(){
+  const in_ = new Set();
+  for(const k of S.settings.pakket){ const s = SECTIES[k]; if(s) s.nrs.forEach(n => in_.add(n)); }
+  const r = S.settings.reeks;
+  if(r) for(let n = r[0]; n <= r[1]; n++) if(BY_NR[n]) in_.add(n);
+  return W.map(w => w.nr).filter(n => in_.has(n));
+}
+let PAK = [], PAKSET = new Set();   // cache van pakketNrs()
+function herbouwPak(){ PAK = pakketNrs(); PAKSET = new Set(PAK); }
 
 /* --- adaptief leertempo (§4.4) -----------------------------------------------
    Het plafond op "items in de lucht" was een vast getal (10). Dat is te veel voor
@@ -3175,13 +3249,21 @@ function updateHeader(){
     else tt.hidden = true;
   } else tt.hidden = true;
 
-  const n = PAK.length, sec = S.settings.pakket.length;
-  // §4.2: compact — één caput als "Caput I · 259 woorden", anders "3 secties · 78 woorden"
-  const volledigCaput = n && CAPUTS.find(c =>
+  $("#hPak").innerHTML = pakketKort();
+}
+
+/* §4.2: compact — "Caput I · 259 woorden", "3 secties · 78 woorden",
+   "nr. 214–260 · 47 woorden" of "2 secties + reeks · 93 woorden" */
+function pakketKort(){
+  const n = PAK.length, sec = S.settings.pakket.length, r = S.settings.reeks;
+  if(!n) return "geen pakket";
+  const volledigCaput = CAPUTS.find(c =>
     c.secties.length === sec && c.secties.every(s => S.settings.pakket.includes(s.key)));
-  $("#hPak").innerHTML = !n ? "geen pakket"
-    : volledigCaput ? `<b>Caput ${romeins(volledigCaput.nr)}</b> · ${n} woorden`
-    : `<b>${sec}</b> ${sec===1?"sectie":"secties"} · ${n} woorden`;
+  const secTxt = volledigCaput ? `<b>Caput ${romeins(volledigCaput.nr)}</b>`
+    : `<b>${sec}</b> ${sec===1?"sectie":"secties"}`;
+  if(r && !sec) return `nr. <b>${r[0]}–${r[1]}</b> · ${n} woorden`;
+  if(r) return `${secTxt} + reeks · ${n} woorden`;
+  return `${secTxt} · ${n} woorden`;
 }
 
 /* ======================= HOME ======================= */
@@ -3283,10 +3365,175 @@ function renderPakket(){
     if(f) f.focus();
     pakFocus = null;
   }
-  const n = PAK.length;
-  $("#pakSam").textContent = n
-    ? `${S.settings.pakket.length} secties geselecteerd · ${n} woorden`
-    : "Niets geselecteerd — kies minstens één sectie.";
+  const n = PAK.length, sec = S.settings.pakket.length;
+  const r = S.settings.reeks, secTxt = `${sec} ${sec===1?"sectie":"secties"}`;
+  $("#pakSam").textContent = !n ? "Niets geselecteerd — kies een reeks of minstens één sectie."
+    : (r ? (sec ? `${secTxt} + reeks ${r[0]}–${r[1]}` : `Reeks ${r[0]}–${r[1]}`) : secTxt)
+      + ` geselecteerd · ${n} woorden`;
+  renderReeks();
+}
+
+/* --- eigen reeks (§4.2a) -------------------------------------------------------
+   Een toets gaat soms over "woord 214 tot 260", dwars door de secties heen. Beide
+   velden nemen een nummer of een woord; een woord zoekt macron-ongevoelig in het
+   Latijnse kopwoord en, vanaf drie letters, in de vertaling. Woorden die meer dan één
+   keer in de lijst staan (cum, bonus, magnus…) tonen hun nummer en sectie, zodat hij
+   de juiste kan kiezen. Er is hoogstens één reeks tegelijk. */
+function zoekReeksWoord(q){
+  const z = norm(q);
+  if(!z) return [];
+  const uit = [];
+  for(const w of W){
+    const nk = norm(w.kop), nw = norm(w.w);
+    let sc = nk === z ? 0 : nk.startsWith(z) ? 1 : nw.startsWith(z) ? 2 : nk.includes(z) ? 3
+           : (z.length >= 3 && norm(w.t).includes(z)) ? 4 : -1;
+    if(sc >= 0) uit.push({w, sc});
+  }
+  uit.sort((a, b) => a.sc - b.sc || a.w.nr - b.w.nr);
+  return uit.slice(0, 8).map(x => x.w);
+}
+/* -> {nr} | {fout} | null (leeg veld) */
+function losReeksVeldOp(inp){
+  const v = inp.value.trim();
+  if(!v) return null;
+  if(inp.dataset.nr && inp.dataset.label === inp.value) return {nr: +inp.dataset.nr};
+  const m = v.match(/^(\d+)(?!\d)/);
+  if(m){
+    const nr = +m[1];
+    return BY_NR[nr] ? {nr} : {fout: `Nummer ${nr} bestaat niet: de lijst loopt van 1 tot ${W.length}.`};
+  }
+  const k = zoekReeksWoord(v);
+  return k.length ? {nr: k[0].nr} : {fout: `Geen woord gevonden voor "${v}".`};
+}
+function reeksBereik(r){
+  const a = BY_NR[r[0]], b = BY_NR[r[1]], ka = secKey(a), kb = secKey(b);
+  return ka === kb ? `sectie ${ka}` : `secties ${ka} t/m ${kb}`;
+}
+function reeksLabel(r){ return `${r[0]}–${r[1]} · ${BY_NR[r[0]].kop} → ${BY_NR[r[1]].kop}`; }
+let reeksKlaar = null;              // de reeks die de twee velden nu beschrijven, of null
+function updateReeksVoorbeeld(){
+  const a = losReeksVeldOp($("#rVan")), b = losReeksVeldOp($("#rTot"));
+  const info = $("#rInfo");
+  reeksKlaar = null;
+  info.classList.remove("fout");
+  if(a && a.fout || b && b.fout){
+    info.textContent = (a && a.fout) || b.fout; info.classList.add("fout");
+  } else if(a && b){
+    const r = geldigeReeks([a.nr, b.nr]);
+    reeksKlaar = r;
+    const n = r[1] - r[0] + 1;
+    info.innerHTML = `<b>${r[0]}</b> ${escapeHTML(BY_NR[r[0]].kop)} → <b>${r[1]}</b> ${escapeHTML(BY_NR[r[1]].kop)}`
+      + ` · ${n} ${n===1?"woord":"woorden"} · ${reeksBereik(r)}`
+      + (a.nr > b.nr ? " <span style='color:var(--tx3)'>(omgedraaid)</span>" : "");
+  } else if(a || b){
+    const x = a || b;
+    info.innerHTML = `<b>${x.nr}</b> ${escapeHTML(BY_NR[x.nr].kop)} · ${a ? "nu nog het laatste woord" : "nu nog het eerste woord"}`;
+  } else info.textContent = "";
+  $("#rAlleen").disabled = $("#rErbij").disabled = !reeksKlaar;
+}
+function toonSuggesties(inp){
+  const lijst = $("#" + inp.getAttribute("aria-controls"));
+  const v = inp.value.trim();
+  // Een getal of een al gekozen woord heeft geen lijst nodig.
+  const k = (!v || /^\d/.test(v) || (inp.dataset.nr && inp.dataset.label === inp.value)) ? [] : zoekReeksWoord(v);
+  lijst.innerHTML = "";
+  k.forEach((w, i) => {
+    const li = el("li");
+    li.id = lijst.id + "-" + i; li.setAttribute("role", "option");
+    li.innerHTML = `<span class="nr">${w.nr}</span>${escapeHTML(w.w)}<span class="vt">${escapeHTML(w.t)} · ${secKey(w)}</span>`;
+    // mousedown i.p.v. click: anders vuurt eerst de blur en is de lijst al weg
+    li.onmousedown = e => { e.preventDefault(); kiesSuggestie(inp, w); };
+    lijst.appendChild(li);
+  });
+  lijst.hidden = !k.length;
+  lijst.dataset.act = "-1";
+  inp.setAttribute("aria-expanded", String(!!k.length));
+  inp.removeAttribute("aria-activedescendant");
+}
+function verbergSuggesties(inp){
+  const lijst = $("#" + inp.getAttribute("aria-controls"));
+  lijst.hidden = true; lijst.innerHTML = "";
+  inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant");
+}
+function kiesSuggestie(inp, w){
+  inp.value = `${w.nr} · ${w.kop}`;
+  inp.dataset.nr = w.nr; inp.dataset.label = inp.value;
+  verbergSuggesties(inp); updateReeksVoorbeeld();
+}
+function koppelReeksVeld(sel){
+  const inp = $(sel);
+  inp.addEventListener("input", () => {
+    delete inp.dataset.nr; delete inp.dataset.label;
+    toonSuggesties(inp); updateReeksVoorbeeld();
+  });
+  inp.addEventListener("keydown", e => {
+    const lijst = $("#" + inp.getAttribute("aria-controls"));
+    const items = [...lijst.children];
+    if(lijst.hidden || !items.length){
+      if(e.key === "Enter" && reeksKlaar){ e.preventDefault(); pasReeksToe(true); }
+      return;
+    }
+    let act = +lijst.dataset.act;
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault();
+      act = e.key === "ArrowDown" ? Math.min(items.length - 1, act + 1) : Math.max(0, act - 1);
+      items.forEach((li, i) => li.classList.toggle("act", i === act));
+      lijst.dataset.act = String(act);
+      inp.setAttribute("aria-activedescendant", items[act].id);
+      items[act].scrollIntoView({block: "nearest"});
+    } else if(e.key === "Enter"){
+      e.preventDefault();
+      const w = zoekReeksWoord(inp.value)[Math.max(0, act)];
+      if(w) kiesSuggestie(inp, w);
+    } else if(e.key === "Escape"){
+      e.preventDefault(); verbergSuggesties(inp);
+    }
+  });
+  inp.addEventListener("blur", () => verbergSuggesties(inp));
+}
+function zetReeks(r, alleen){
+  S.settings.reeks = r;
+  if(alleen) S.settings.pakket = [];
+  S.settings.recenteReeksen = [r].concat(S.settings.recenteReeksen
+    .filter(q => q[0] !== r[0] || q[1] !== r[1])).slice(0, RECENT_MAX);
+  bewaar(); renderHome();
+}
+function pasReeksToe(alleen){
+  if(!reeksKlaar) return;
+  const r = reeksKlaar;
+  zetReeks(r, alleen);
+  for(const q of ["#rVan", "#rTot"]){ const i = $(q); i.value = ""; delete i.dataset.nr; delete i.dataset.label; }
+  updateReeksVoorbeeld();
+  toast(alleen ? `Je leert nu woord ${r[0]} tot ${r[1]}.` : `Woord ${r[0]} tot ${r[1]} zit er nu bij.`);
+}
+function renderReeks(){
+  const r = S.settings.reeks, act = $("#rActief");
+  act.innerHTML = "";
+  if(r){
+    const n = r[1] - r[0] + 1;
+    act.innerHTML = `<span>Actieve reeks: <b>${escapeHTML(reeksLabel(r))}</b> · ${n} ${n===1?"woord":"woorden"}</span>`;
+    const weg = el("button", "knop klein", "× Reeks weg");
+    weg.onclick = () => { S.settings.reeks = null; bewaar(); renderHome(); };
+    act.appendChild(weg);
+  }
+  const rec = $("#rRecent");
+  rec.innerHTML = "";
+  if(!S.settings.recenteReeksen.length) return;
+  rec.appendChild(el("span", "lbl", "Recent:"));
+  S.settings.recenteReeksen.forEach(q => {
+    const aan = r && !S.settings.pakket.length && r[0] === q[0] && r[1] === q[1];
+    const chip = el("span", "rchip" + (aan ? " aan" : ""));
+    const kies = el("button", null, escapeHTML(reeksLabel(q)));
+    kies.title = `Leer alleen woord ${q[0]} tot ${q[1]}`;
+    kies.onclick = () => { zetReeks(q, true); toast(`Je leert nu woord ${q[0]} tot ${q[1]}.`); };
+    const weg = el("button", "weg", "×");
+    weg.setAttribute("aria-label", `Reeks ${q[0]} tot ${q[1]} uit de lijst halen`);
+    weg.onclick = () => {
+      S.settings.recenteReeksen = S.settings.recenteReeksen.filter(x => x !== q);
+      bewaar(); renderReeks();
+    };
+    chip.appendChild(kies); chip.appendChild(weg); rec.appendChild(chip);
+  });
 }
 
 /* --- mozaïek --- */
@@ -3296,7 +3543,6 @@ function renderPakket(){
  * het andere toestel — nog altijd zoals je hem gezet had. */
 function renderMoz(){
   const m = $("#moz"); m.innerHTML = "";
-  const aan = new Set(S.settings.pakket);
   const dicht = new Set(S.settings.mozDicht);
   let teller = 0;
   CAPUTS.forEach(c => {
@@ -3331,7 +3577,7 @@ function renderMoz(){
       s.nrs.forEach((nr, ci) => {
         const st = sterren(nr);
         const b = el("button","cel" + (st===5?" s5":st>=3?" s34":st>=1?" s12":"") +
-                                (aan.has(s.key) ? "" : " buiten") +
+                                (PAKSET.has(nr) ? "" : " buiten") +
                                 (NIEUW_GOUD.has(nr) ? " nieuwgoud" : ""));
         b.style.setProperty("--i", Math.min(teller++, 90));
         b.title = BY_NR[nr].kop + " — " + BY_NR[nr].t;
@@ -4254,8 +4500,11 @@ $("#hPak").onclick = () => { toon("home"); setTimeout(()=>$(".pak").scrollIntoVi
   {behavior: magBewegen() ? "smooth" : "auto", block:"center"}), 30); };
 $("#btnLeer").onclick = () => startRonde({});
 $("#btnZwak").onclick = startZwak;
-$("#pakAlles").onclick = () => { S.settings.pakket = ALLE_SEC.slice(); bewaar(); renderHome(); };
-$("#pakNiets").onclick = () => { S.settings.pakket = []; bewaar(); renderHome(); };
+$("#pakAlles").onclick = () => { S.settings.pakket = ALLE_SEC.slice(); S.settings.reeks = null; bewaar(); renderHome(); };
+$("#pakNiets").onclick = () => { S.settings.pakket = []; S.settings.reeks = null; bewaar(); renderHome(); };
+koppelReeksVeld("#rVan"); koppelReeksVeld("#rTot");
+$("#rAlleen").onclick = () => pasReeksToe(true);
+$("#rErbij").onclick  = () => pasReeksToe(false);
 $$("[data-ga]").forEach((b, i) => { b.style.setProperty("--i", i); });
 $$("[data-ga]").forEach(b => b.onclick = () => {
   const g = b.dataset.ga;
