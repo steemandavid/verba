@@ -155,3 +155,10 @@ zonder macron, de drie cum's apart, Nederlands vanaf 3 letters), nummers en fout
 "Alleen deze" en "+ Erbij" (vereniging zonder dubbels, in boekvolgorde), de header, de vijf
 recente chips, dat vragen/Ontdek/mozaïek de reeks volgen, "Reeks weg"/"Niets"/"Alles", de
 validatie van een kapotte save, en dat er op 360 px niets uitsteekt.
+
+smoke-18 (sinds 2026-11-30) bewaakt het doorstromen van §4.4a: wanneer het aan staat (auto
+vanaf T = 0,7, altijd bij snel, nooit bij rustig/normaal), de regel per item (box 1/2,
+v >= 0,9, nooit fout), en drie echte rondes door de UI met een virtuele klok: vlot en
+foutloos levert meer nieuwe woorden en minder dan de helft zoveel herhalingen van gekende
+items op dan tempo normaal, zonder tweede kaart voor de vormvraag; traag juist stroomt niet
+door, en een woord met één fout erop ook niet.

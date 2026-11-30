@@ -4,8 +4,9 @@
 
 | | |
 |---|---|
-| Versie | 1.13 |
-| Datum | 20 november 2026 |
+| Versie | 1.14 |
+| Datum | 30 november 2026 |
+| Wijziging t.o.v. 1.13 | **Doorstromen** (nieuw §4.4a). Een vlotte leerling klaagde over te veel herhaling van woorden die hij al kent. Het adaptieve plafond van §4.4 hielp niet genoeg: een nieuw woord bleef na zijn kaart en één juiste meerkeuze tien minuten op box 2 staan, het plafond liep vol met gekende woorden en de ronde vulde zich met vervroegde herhalingen ervan. Wie vlot gaat (`T ≥ 0,7`, of tempo *snel*), laat een item dat **nooit fout** ging en **snel juist** beantwoord wordt nu meteen doorstromen naar **box 3** (morgen terug), en krijgt voor de vormvraag geen tweede introductiekaart. Een woord waar hij ooit een fout op maakte, stroomt nooit door en volgt de gewone weg. In een simulatie van een foutloze, snelle leerling: van 21 naar 42 nieuwe woorden per 120 beurten, en van 45 naar 5 vragen over een item dat hij net al juist had. Aangepast: §4.4, §6.8, §7.1, §7.5. |
 | Wijziging t.o.v. 1.12 | **Eigen reeks** (nieuw §4.2a): een toets gaat soms over "woord 214 tot 260", dwars door de secties heen. In de pakketselector staat nu een blok *van … tot …*: beide velden nemen een **nummer** of een **woord** (macron-ongevoelig, met een suggestielijst die bij dubbele woorden zoals *cum* het nummer en de sectie toont). *Alleen deze* maakt de reeks het hele pakket, *+ Erbij* zet ze naast de aangevinkte secties. Hoogstens één reeks tegelijk. De laatste vijf reeksen blijven als chips staan om er met één tik naar terug te gaan. Nieuwe velden `settings.reeks` en `settings.recenteReeksen` (§8.2). |
 | Wijziging t.o.v. 1.11 | **Comites** (nieuw §9.6): zeven kleine figuurtjes uit de Romeinse wereld — het uiltje van Minerva, een legionair, een gladiator, een augur, een Vestaalse maagd, Iuppiter en Mercurius — die op **dipmomenten** even linksonder opduiken met één droge zin: na drie fouten op rij, als een lange combo breekt, bij een woord dat blijft terugvechten, halverwege een moeizame ronde, na een zware ronde en bij een terugkeer na een paar dagen. Uitdrukkelijk **geen beloning**: geen XP, geen goud, geen geluid. Ze blokkeren niets, komen hoogstens één keer per ronde, nooit in Blitz of een toets, en hebben een eigen uitknop (§6.8, §8.2). Getekend op **32×32** in plaats van de 16×16 van de tesserae, zodat een uil ook echt een uil is. Het project heet voortaan `verba` (repo en map). |
 | Wijziging t.o.v. 1.10 | **Easter egg "Cloāca Maxima"** (nieuw §6.3a): wie in Ontdek een schuttingwoord intikt (`flatus`, `scheet`, `kont`…), vindt een geheime lade met 21 echte klassieke woorden die níét in het boek staan — van *crepitus* tot *furcifer* — elk met een weetje uit de bronnen. Bewust **buiten** de leermotor: geen nummer, geen Leitner, geen XP, niets in de save, en `woordenlijst.md` blijft het boek. Meteen gefixt: een klik op een rij in Ontdek vlak na het typen ging verloren (§6.3). |
@@ -278,6 +279,40 @@ een zinnig getal heeft.
 - Maximaal **`L` items tegelijk in de lucht** (box 1 of 2), geteld **binnen het actieve pakket**.
 - Nieuwe items worden geïntroduceerd op **woordnummer**, oplopend: dat is de volgorde van het boek en dus de volgorde waarin de leerkracht de leerstof gaf.
 - Per woord altijd eerst `L2N`, daarna pas `L2V` (§4.1).
+
+### 4.4a Doorstromen — gekende woorden maken plaats
+
+Het plafond van §4.4 bepaalt hoeveel items er in de lucht mogen zijn, maar niet hoe snel
+een item er weer uit gaat. Een nieuw woord kwam na zijn kaart en één juiste meerkeuze op
+box 2, en box 2 wacht tien minuten (§4.3). Voor een vlotte leerling zat het plafond dus na
+een kwartier vol met woorden die hij al kende, en vulde §4.5 de ronde met vervroegde
+herhalingen ervan. Dat is precies de herhaling die hij als zinloos ervaart.
+
+**Wanneer doorstromen aan staat**: tempo `auto` met `T ≥ 0,7`, of tempo `snel`. Bij
+`rustig` en `normaal` nooit. Het volgt `T`, dus het schakelt binnen een ronde vanzelf uit
+zodra hij trager of foutiever wordt.
+
+**Regel 1, doorschuiven.** Staat doorstromen aan, en wordt een item op **box 1 of 2** in
+de modus "Verder leren" of "Zwakke plekken" juist beantwoord met een vlotheid
+`v ≥ 0,9` (§4.4; een snelle tikfout haalt dat net), terwijl dat item **nog nooit fout**
+ging (`fout = 0`), dan gaat het niet naar box + 1 maar meteen naar **box 3**. Het komt dan
+pas terug na ≥ 20 vragen én ≥ 1 dag. De feedback zegt het in één regel: *"⏩ Dat zit al
+goed: dit komt pas morgen terug."*
+
+**Regel 2, geen tweede kaart.** Staat doorstromen aan, dan krijgt een vormvraag (`L2V`) op
+box 0 geen introductiekaart: de vorm stond al op de kaart van de betekenis (§7.1). Het item
+gaat stil naar box 1 en begint als meerkeuze, net zoals het na een kaart zou beginnen
+(§4.6). Niet in Blitz, Verover, het examen of een ronde met vaste lijst.
+
+**Fouten blijven terugkomen.** Een fout zet het item zoals altijd op box 1 (§4.3), en
+omdat `fout` dan niet meer nul is, stroomt het **nooit meer door**: het klimt stap voor
+stap, met al zijn tussentijdse herhalingen. Doorstromen versnelt dus alleen wat hij
+aantoonbaar meteen kent, en laat de herhaling van zijn missers ongemoeid.
+
+Gevolg voor §4.4: de items in de lucht zijn voor een vlotte leerling voortaan vooral de
+woorden waar hij nog aan werkt, zodat het plafond weer ruimte geeft aan nieuwe woorden.
+In een simulatie (8 rondes van 15, foutloos en snel) steeg het aantal nieuwe woorden van
+21 naar 42, en daalden de vragen over een item dat hij net al juist had van 45 naar 5.
 
 ### 4.5 Vraagkeuze-algoritme (per vraag)
 
@@ -636,7 +671,7 @@ Het overzichtsscherm toont de 7 caputs, elk uitklapbaar naar hun secties, met pe
 - Hoeveel zelf typen: "weinig" / "gemiddeld" (standaard) / "veel" (§4.6).
 - **Leertempo**: `auto` / `rustig` / `normaal` / `snel` (§4.4), met de huidige stand eronder.
 - **App downloaden**: bewaart de **offline build** (`verba-offline.html` naast de app, opgeslagen als `verba.html`) — niet de pagina zelf, want die draagt in de online modus geen woorddata (§13.2a). Alleen zichtbaar wanneer de app van een webserver komt — draait ze al over `file://`, dan valt er niets te downloaden en blijft het blok verborgen. Het is een gewone downloadlink naar het eigen bestand, dus geen achtergrondverkeer: er gebeurt alleen iets als hij klikt.
-- **Leertempo**: het huidige plafond uit §4.4 als getal ("nieuwe woorden tegelijk"), zodat zichtbaar is dat de app meebeweegt.
+- **Leertempo**: het huidige plafond uit §4.4 als getal ("nieuwe woorden tegelijk"), zodat zichtbaar is dat de app meebeweegt, met " · gekende woorden schuiven door" erachter zolang doorstromen (§4.4a) aan staat. De alinea "Niet alles tegelijk" in "Hoe leert VERBA je de woorden?" legt doorstromen in één zin uit, inclusief dat een woord met een fout erop die voorsprong nooit krijgt.
 - **"Hoe leert VERBA je de woorden?"** — een inklapbaar uitleegblok (`<details>`, zelfde vorm als "Wat bewaart VERBA?" bij het account, maar buiten de online markering: aanwezig in beide builds). Acht korte alinea's met vetgedrukte aanhef, in lekentaal en aangesproken op de leerling: ophalen i.p.v. herlezen, introductiekaart vóór de vragen, herkennen vóór produceren, gespreide herhaling in boxen (§4.3, zonder het woord "Leitner"), adaptief tempo (§4.4), door elkaar oefenen (§4.5), de twee leerrichtingen (§4.1), fouten kosten niets en tikfouten/"bijna" tellen niet als echt fout (§7.4), en gamification als aansporing tot dagelijks korte sessies, met een verwijzing naar de toetsdatum (§5.6). Geen functionaliteit, puur uitleg — de tekst claimt niets wat de leermotor niet doet.
 - **Backup opslaan** / **Backup laden** (§8.3).
 - **Account** — alleen in de online build (§13.2). Toont in welke klas je zit en onder welke naam, de stand van de synchronisatie ("alles bewaard" / "nog X te versturen" / "geen verbinding — wordt later verstuurd"), een knop **Nu synchroniseren**, en **Afmelden op dit toestel**. Afmelden wist het token en laat de lokale voortgang staan.
@@ -661,7 +696,7 @@ Geen vraag maar een leermoment:
      [ Begrepen → ]   (of spatiebalk)
 ```
 
-Toont woord, tweede vorm (uitgeschreven), vertaling, caput/sectie en woordnummer. Na "Begrepen" gaat het item naar box 1 en komt het binnen dezelfde ronde terug als meerkeuze.
+Toont woord, tweede vorm (uitgeschreven), vertaling, caput/sectie en woordnummer. Na "Begrepen" gaat het item naar box 1 en komt het binnen dezelfde ronde terug als meerkeuze. Staat doorstromen aan (§4.4a), dan krijgt alleen de betekenisvraag (`L2N`) een kaart; de vormvraag begint meteen als meerkeuze.
 
 ### 7.1.1 De vraagkop (bij elke vraag)
 
@@ -951,7 +986,7 @@ dan is dat geen kennisfout maar een leesfout.
 
 ### 7.5 Feedback per vraag
 
-- **Juist:** groene flits, vinkje, kort geluidje, opstijgend XP-getal, combo pulseert. Automatisch door na **600 ms**.
+- **Juist:** groene flits, vinkje, kort geluidje, opstijgend XP-getal, combo pulseert. Automatisch door na **600 ms**. Stroomde het item door (§4.4a), dan staat er één regel onder: *"⏩ Dat zit al goed: dit komt pas morgen terug."*
 - **Bijna:** amberkleurig met de correctieboodschap, blijft **1600 ms** of tot een klik.
 - **Fout:** rode flits, fout antwoord doorstreept, **juiste antwoord groot en duidelijk**, plus de volledige woordkaart (woord + vorm + vertaling + caput). Blijft staan tot hij op "Volgende" klikt of Enter/spatie drukt.
 
@@ -1353,6 +1388,7 @@ verba/
 49. De easter egg Cloāca Maxima (§6.3a) opent bij een sleutel in Ontdek en niet bij een gewone zoekterm, toont 21 flashcards met weetje en zonder woordnummer, en laat de save en de 1051 boekwoorden ongemoeid. Smoke-15 meet dit.
 50. De comites van §9.6 verschijnen op elk van de zes signalen en op geen ander moment: drie fouten op rij geven er één, ook met een "bijna" ertussen, maar fout–juist–fout–fout niet; in Blitz en een veroveringstoets nooit; hoogstens één per ronde en nooit binnen `COMES_PAUZE` van de vorige; nooit met *Aanmoedigingen* uit. Een comes verandert geen enkele teller (box, combo, XP, tempo-index), vangt geen klik af (`pointer-events: none`), staat in een `aria-live`-regio en is na 4,5 s weg. Hetzelfde figuur en dezelfde zin komen nooit twee keer na elkaar. Alle zeven figuren zijn 32×32 en hebben ogen om mee te knipperen. Smoke-16 meet dit.
 51. De eigen reeks van §4.2a: `214` tot `260` geeft een pakket van precies 47 woorden in boekvolgorde, en *Alleen deze* zet de vinkjes uit; omgekeerd ingevuld geeft hetzelfde. Een woord vinden kan met of zonder macron, en de drie `cum`'s zijn elk apart te kiezen. *+ Erbij* geeft de vereniging met de secties, zonder dubbels. Vragen, Ontdek en het mozaïek volgen de reeks. Er blijven hoogstens vijf recente reeksen, zonder dubbels. Een kapotte reeks in een save valt stil weg en een save zonder de velden laadt gewoon. Op 360 px breed steekt niets uit. Smoke-17 meet dit.
+52. Doorstromen (§4.4a) staat aan bij `auto` met `T ≥ 0,7` en bij `snel`, en nooit bij `rustig` of `normaal`. Een item op box 1 of 2 dat nog nooit fout ging en met `v ≥ 0,9` juist beantwoord wordt, gaat naar box 3; vanaf box 0 of 3, bij een trager antwoord of met `fout > 0` geldt gewoon box + 1. Met doorstromen aan krijgt een vormvraag geen introductiekaart. Een vlotte, foutloze speler leert door de UI in drie rondes meer nieuwe woorden en krijgt minder dan de helft zoveel vragen over een item dat hij net al juist had dan met tempo `normaal`; een woord dat hij één keer fout had, stroomt niet door. Smoke-18 controleert dit.
 
 ---
 

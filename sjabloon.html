@@ -954,7 +954,10 @@ html.geenanim .combo .vlam,html.geenanim .vangst .spr{animation:none!important}
         <p style="margin:0 0 8px"><b>Niet alles tegelijk.</b> Nieuwe woorden verschijnen in de
           volgorde van het boek, maar maar een handvol tegelijk. Antwoord je vlot en juist, dan
           komt er sneller nieuw materiaal bij; worstel je, dan krijg je minder nieuw en meer
-          herhaling. Dat past zich vanzelf aan je antwoorden aan.</p>
+          herhaling. Dat past zich vanzelf aan je antwoorden aan. Ben je op dreef en ken je
+          een nieuw woord meteen, dan schuift het meteen een paar stappen op en zie je het pas
+          morgen terug. Een woord waar je ooit een fout op maakte, krijgt die voorsprong
+          nooit: dat blijft terugkomen tot het echt zit.</p>
         <p style="margin:0 0 8px"><b>Door elkaar, nooit achter elkaar.</b> In een ronde wisselen
           woorden en vraagvormen elkaar af; hetzelfde woord komt nooit twee keer na elkaar.
           Door elkaar oefenen voelt moeilijker dan blokjes van hetzelfde — en juist die extra
@@ -2385,6 +2388,7 @@ function vlotheid(uit, ms, ctx, doelLengte){
 function tempoBij(uit, ms, ctx, doelLengte){
   const v = vlotheid(uit, ms, ctx, doelLengte);
   S.profiel.tempo = klem01(S.profiel.tempo + T_ALFA * (v - S.profiel.tempo), 0.5);
+  return v;
 }
 const tempoIndex = () => klem01(S.profiel.tempo, 0.5);
 function luchtMax(){
@@ -2397,6 +2401,25 @@ function vensterNu(){
   const T = tempoIndex();
   return T < 0.4 ? 4 : T < 0.7 ? 5 : 6;
 }
+
+/* --- doorstromen (§4.4a) -----------------------------------------------------
+   Alleen het plafond verhogen was niet genoeg. Een nieuw woord bleef na zijn
+   introductiekaart en één juiste meerkeuze op box 2 staan, en box 2 wacht tien
+   minuten: zo zat het plafond na een kwartier vol met woorden die hij al kende,
+   en vulde de ronde zich met vervroegde herhalingen ervan. Een gesimuleerde
+   foutloze leerling zag in 120 vragen maar 21 nieuwe woorden, en 46 vragen gingen
+   over een item dat hij net al juist had. Wie vlot gaat, laat een woord dat hij
+   meteen en snel juist heeft nu doorstromen naar box 3: het komt morgen terug in
+   plaats van straks, en maakt plaats voor een nieuw woord. Een woord waar hij ooit
+   een fout op maakte stroomt nooit door; dat volgt de gewone, tragere weg. */
+const DOOR_T = 0.7, DOOR_V = 0.9, DOOR_BOX = 3;
+function doorstroomAan(){
+  if(S.settings.tempo === "snel") return true;
+  if(S.settings.tempo !== "auto") return false;
+  return tempoIndex() >= DOOR_T;
+}
+const magDoorstromen = (it, oud, v) =>
+  doorstroomAan() && oud >= 1 && oud < DOOR_BOX && (it.fout|0) === 0 && v >= DOOR_V;
 
 function inLucht(){
   let n = 0;
@@ -3669,6 +3692,12 @@ function volgendeVraag(){
   $("#qBar").style.width = (Q.i / Q.lengte * 100) + "%";
 
   const w = BY_NR[v.nr];
+  /* §4.4a: wie vlot gaat, krijgt voor de vormvraag geen tweede introductiekaart — de
+     vorm stond al op de kaart van de betekenis. De vraag begint dan als meerkeuze, net
+     zoals ze na een kaart zou beginnen. */
+  if(v.r === "L2V" && v.it.box === 0 && Q.modus === "leer" && !Q.lijst && doorstroomAan()){
+    v.it.box = 1; v.it.nieuwGeintroduceerd = true; v.it.mcSinds = 0;
+  }
   const vorm = vraagVorm(v);
   if(vorm === "intro") toonIntro(w, v);
   else if(vorm === "mc"){ Q.mc++; v.it.mcSinds = (v.it.mcSinds|0) + 1; toonMeerkeuze(w, v); }
@@ -3807,8 +3836,9 @@ function verwerk(uit, w, v, ctx){
   const stil = Q.modus === "verover" || Q.modus === "examen";   // §6.6: geen tussentijdse feedback
   /* §4.4: het leertempo beweegt alleen mee op gewone leervragen — Blitz jaagt op
      seconden en een veroveringstoets is een toets, geen maat voor het leertempo. */
+  let vlot = 0;
   if(Q.modus === "leer")
-    tempoBij(uit, Date.now() - (Q.vraagStart || Date.now()), ctx, juisteTekst(w, v.r).length);
+    vlot = tempoBij(uit, Date.now() - (Q.vraagStart || Date.now()), ctx, juisteTekst(w, v.r).length);
   vraagTeller++; tikVragen();
   it.vragenSindsdien = 0;
   it.laatstGezien = new Date().toISOString();
@@ -3828,6 +3858,9 @@ function verwerk(uit, w, v, ctx){
          daardoor op 0 staan, ook na een juist antwoord — dan leverde een hele blitz
          zichtbaar niets op. Een eerste juist antwoord zet het item nu op box 1. */
       if(it.box === 0 || wasDue) it.box = Math.min(5, it.box + 1);
+    }
+    else if(Q.modus === "leer" && magDoorstromen(it, oud, vlot)){
+      it.box = DOOR_BOX; ctx.doorstroom = true;      // §4.4a: meteen en vlot juist
     }
     else it.box = Math.min(5, it.box + 1);
     if(it.box === 5 && oud < 5) xp += 50;
@@ -3900,7 +3933,8 @@ function toonFeedback(uit, w, v, ctx){
     const rest = delen.filter(d => gegeven !== norm(d));
     fb.innerHTML = `<div class="fb goed"><div class="kop">✓ Juist</div>${
       rest.length && rest.length < delen.length
-        ? `<div class="extra">Ook juist: ${rest.join("; ")}.</div>` : ""}</div>`;
+        ? `<div class="extra">Ook juist: ${rest.join("; ")}.</div>` : ""}${
+      ctx.doorstroom ? `<div class="extra">⏩ Dat zit al goed: dit komt pas morgen terug.</div>` : ""}</div>`;
     Q.i++;
     setTimeout(() => { if(zelfdeRonde(id)) volgendeVraag(); }, 600);
     Q.enter = null;
@@ -4460,9 +4494,10 @@ function vulInstellingen(){
 function toonTempoUitleg(){
   const e = $("#tempoUitleg"); if(!e) return;
   const n = luchtMax();
-  e.textContent = S.settings.tempo === "auto"
+  const door = doorstroomAan() ? " · gekende woorden schuiven door" : "";
+  e.textContent = (S.settings.tempo === "auto"
     ? `Volgt hoe vlot en juist je antwoordt — nu ${n} woorden tegelijk`
-    : `Vast op ${n} woorden tegelijk`;
+    : `Vast op ${n} woorden tegelijk`) + door;
 }
 function pasAnimToe(){ document.documentElement.classList.toggle("geenanim", !S.settings.animaties); }
 function exporteer(){

@@ -43,6 +43,10 @@ builds uit dezelfde bron**:
   er tegelijk in behandeling zijn (5 tot 14, standaard automatisch) en hoe ver twee beurten
   van hetzelfde woord uit elkaar liggen. Minder nieuw materiaal betekent vanzelf meer
   herhaling. Vast te zetten op Rustig/Normaal/Snel in de instellingen (§4.4).
+- **Doorstromen**: wie vlot gaat, laat een woord dat hij meteen en snel juist heeft
+  doorschuiven naar box 3 (morgen terug in plaats van straks), en krijgt voor de vormvraag
+  geen tweede introductiekaart. Zo maken gekende woorden plaats voor nieuwe; een woord met
+  ooit een fout erop stroomt nooit door en blijft gewoon terugkomen (§4.4a).
 - **Eén gratis herkansing bij een misgelezen vraag**: typ je de genitief terwijl de
   betekenis gevraagd wordt (of omgekeerd), dan telt die beurt niet — geen box, combo,
   streak of XP — en komt dezelfde vraag opnieuw (§7.4a).
@@ -135,7 +139,8 @@ ná vergeleken), smoke-13 het opdelen van een vertaling in betekenissen plus het
 rotatie vallen van beheerste items, smoke-14 het geslacht bij de genitiefvraag,
 smoke-15 de verborgen lade *Cloāca Maxima* in Ontdek (spec §6.3a — niet verklappen aan de leerling),
 smoke-16 de comites: elk signaal, en vooral wanneer ze níét mogen verschijnen,
-en smoke-17 de eigen reeks (van woord X tot woord Y, per nummer of per woord).
+smoke-17 de eigen reeks (van woord X tot woord Y, per nummer of per woord),
+en smoke-18 het doorstromen van gekende woorden bij een vlot tempo.
 
 ## Herkomst van de woordenlijst
 

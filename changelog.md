@@ -1,5 +1,46 @@
 # Changelog — verba (VERBA)
 
+## 2026-11-30 — Doorstromen: gekende woorden maken plaats voor nieuwe (spec 1.14, §4.4a)
+
+### Gevraagd
+Lucius klaagt over te veel herhaling van woorden die hij al kent; voor hem mag het tempo
+van nieuwe woorden hoger. Vraag: het tempo adaptief maken (sneller bij juiste antwoorden),
+terwijl woorden waar hij fouten op maakt gewoon blijven terugkomen.
+
+### Diagnose
+Een adaptief plafond bestond al (§4.4, 5 tot 14 items in de lucht), maar dat hielp hem
+niet. Een nieuw woord ging na de kaart en één juiste meerkeuze naar box 2, en box 2 wacht
+**tien minuten**. Het plafond liep dus na een kwartier vol met woorden die hij al kende, en
+`kiesVraag()` vulde de ronde met *vervroegde* herhalingen ervan (stap 4). Daarbovenop kreeg
+elk woord een **tweede introductiekaart** voor de vormvraag. Simulatie (8 rondes van 15,
+foutloos en snel, Caput I): 21 nieuwe woorden in 120 beurten, en 45 vragen over een item
+dat hij net al juist had.
+
+### Gebouwd (`sjabloon.html`)
+| Onderdeel | Wat |
+| --- | --- |
+| `doorstroomAan()` | aan bij tempo `auto` met `T ≥ 0,7`, altijd bij `snel`, nooit bij `rustig`/`normaal` |
+| `magDoorstromen()` | item op box 1 of 2, nooit fout (`fout = 0`), vlotheid `v ≥ 0,9` → **meteen box 3** (morgen terug) in plaats van box + 1 |
+| `tempoBij()` | geeft nu de vlotheid `v` terug, zodat `verwerk()` ze kan gebruiken |
+| Vormvraag | met doorstromen aan geen tweede kaart: `L2V` op box 0 gaat stil naar box 1 en begint als meerkeuze |
+| Feedback | "⏩ Dat zit al goed: dit komt pas morgen terug." onder een doorgestroomd juist antwoord |
+| Instellingen | tempo-uitleg krijgt " · gekende woorden schuiven door"; de uitlegalinea "Niet alles tegelijk" vermeldt het |
+
+Fouten: ongewijzigd terug naar box 1, en omdat `fout` dan niet meer nul is, stroomt zo'n
+item nooit meer door. Missers krijgen dus nog altijd hun volle herhaling.
+
+Simulatie na de wijziging: **42** nieuwe woorden (was 21), **5** herhalingen van gekende
+items (was 45). Met 30 % fouten: 27 woorden (was 15), en de herhaling verschuift naar de
+foute woorden.
+
+### Documentatie en tests
+- Spec **1.14**: nieuw §4.4a, §6.8, §7.1, §7.5, aanvaardingscriterium 52.
+- README (functielijst + testoverzicht), `test/LEESMIJ.txt`.
+- Nieuw `test/smoke-18-doorstromen.js`: 13 checks (schakelaar, regel per item, drie echte
+  rondes door de UI met een virtuele klok: vlot vs normaal, traag, één fout).
+- Alle offline suites groen (smoke-1 t/m 9 en 13 t/m 18); 10 t/m 12 niet gedraaid (vragen
+  `VERBA_BEHEER`). Nog **niet** uitgerold naar steeman.be.
+
 ## 2026-11-20 — Eigen reeks: leerpakket van woord X tot woord Y (spec 1.13, §4.2a)
 
 ### Gevraagd
