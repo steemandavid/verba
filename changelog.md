@@ -39,7 +39,23 @@ foute woorden.
 - Nieuw `test/smoke-18-doorstromen.js`: 13 checks (schakelaar, regel per item, drie echte
   rondes door de UI met een virtuele klok: vlot vs normaal, traag, één fout).
 - Alle offline suites groen (smoke-1 t/m 9 en 13 t/m 18); 10 t/m 12 niet gedraaid (vragen
-  `VERBA_BEHEER`). Nog **niet** uitgerold naar steeman.be.
+  `VERBA_BEHEER`).
+
+### Uitrol naar steeman.be
+Twee bestanden via FTPS (curl `--netrc`), de PHP-bestanden in `server/` ongewijzigd:
+
+| lokaal | remote | bytes |
+| --- | --- | --- |
+| `verba-online/index.html` | `/verba/index.html` | 793 165 |
+| `verba/index.html` | `/verba/verba-offline.html` | 993 199 |
+
+Geverifieerd met `?v=$RANDOM`: grootte klopt, `doorstroomAan` en `1.14` in de broncode,
+bouwstempel `bouw 30-11 10:16`, `Cache-Control: no-cache` aanwezig. Wie VERBA al open had,
+heeft hooguit één keer een harde herlaadbeurt nodig.
+
+### Opvolgen
+- Aan Lucius vragen of het tempo nu goed voelt. De drempels zijn `DOOR_T = 0,7` (tempo-index)
+  en `DOOR_V = 0,9` (vlotheid per antwoord), allebei in `sjabloon.html`, bij `doorstroomAan()`.
 
 ## 2026-11-20 — Eigen reeks: leerpakket van woord X tot woord Y (spec 1.13, §4.2a)
 
