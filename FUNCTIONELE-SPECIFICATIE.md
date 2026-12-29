@@ -1301,7 +1301,7 @@ verba/
 │   └── index.html
 ├── server/                      ← de API, PHP 8.4 (hoofdstuk 13)
 │   ├── index.php                ← één ingang, routeert /verba/api/v1/…
-│   ├── db.php · auth.php · sync.php · logboek.php · beheer.php
+│   ├── db.php · auth.php · sync.php · logboek.php · beheer.php · dump.php
 │   ├── samenvoegen.php          ← de samenvoegregels van §13.5 (zuiver rekenwerk)
 │   ├── grenzen.php              ← de plausibiliteitsgrenzen van §13.6
 │   ├── woorden.php              ← gegenereerd door bouw.py; alleen met token op te vragen

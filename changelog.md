@@ -1,5 +1,15 @@
 # Changelog — verba (VERBA)
 
+## 2026-12-29: nachtelijke databasedump voor de Borg-backup
+
+- **`server/dump.php`** (live op `/verba/api/v1/dump.php`): geeft na POST met `X-Dump-Sleutel` een volledige SQL-dump
+  (één momentopname, alle tabellen behalve `inv_*`). Alleen lezen, eigen sleutel los van de beheersleutel.
+- **Config:** nieuwe regel `dump_hash` in `config.php` (lokaal en op de server); leeg of afwezig = dumps uit.
+  De sleutel zelf staat in `~/.config/verba-dump.kop` op john-ai.
+- **Ophalen:** `verba-db-dump.sh` in project `john-ai-backup-strategy`, elke nacht naar `~/backups/verba/`.
+- **Getest:** ingelezen in een lege MariaDB 10.11, alle 7 tabellen en 765 rijen terug. POST en geen GET, omdat de
+  hosting GET-antwoorden cachet.
+
 ## 2026-12-29: API gewist door een website-deploy, hersteld
 
 - **Oorzaak:** op 8 december wiste een spiegeldeploy van de Hugo-site (met de verwijderoptie) `/verba/api/`,

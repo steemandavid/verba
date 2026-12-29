@@ -19,4 +19,9 @@ return [
   // De beheersleutel voor /beheer/… — bewaar hier de HASH, niet de sleutel zelf:
   //   php -r 'echo password_hash("jouw-sleutel", PASSWORD_ARGON2ID), "\n";'
   'beheer_hash'   => '',
+
+  // Sleutel voor dump.php (nachtelijke backup): de sha256 van de sleutel, niet de sleutel zelf:
+  //   openssl rand -hex 32 | tr -d '\n' | tee sleutel | sha256sum
+  // Leeg = dumps staan uit.
+  'dump_hash'     => '',
 ];
