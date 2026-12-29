@@ -1,5 +1,15 @@
 # Changelog — verba (VERBA)
 
+## 2026-12-29: API gewist door een website-deploy, hersteld
+
+- **Oorzaak:** op 8 december wiste een spiegeldeploy van de Hugo-site (met de verwijderoptie) `/verba/api/`,
+  `/verba/beheer/`, `.htaccess` en `/verba-test/`, en zette de verouderde build van 4 oktober terug. De database bleef intact.
+- **Hersteld:** API, beheerpagina, `.htaccess` en build 1.14. Alle 5 accounts met voortgang, PINs en sessies ongemoeid.
+- **Config:** `server/config.php` staat nu ook lokaal (gitignored, mode 600, mee in Borg). De peper is nieuw (de oude was
+  nergens bewaard); de klascode is daarom opnieuw gezet en getest.
+- **Dump:** `~/backups/verba/`. Er is nog geen automatische back-up van de voortgang.
+- `static/verba/` is uit de website-repo gehaald: deployen gebeurt alleen nog vanuit dit project.
+
 ## 2026-11-30 — Doorstromen: gekende woorden maken plaats voor nieuwe (spec 1.14, §4.4a)
 
 ### Gevraagd
